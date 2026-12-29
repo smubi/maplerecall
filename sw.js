@@ -1,5 +1,5 @@
 // MapleRecall Service Worker — Offline-first cache for single-file static hosting
-const CACHE_NAME = "maplerecall-v2";
+const CACHE_NAME = "maplerecall-v3";
 const PRECACHE_URLS = [
   "./",
   "./canadian_citizenship_prep.html",
@@ -39,7 +39,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return res;
-      }).catch(() => caches.match("./canadian_citizenship_prep.html"));
+      }).catch(() => caches.match("./index.html"));
     })
   );
 });
