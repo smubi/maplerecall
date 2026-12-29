@@ -10,6 +10,8 @@ Free, offline-ready **Canadian Citizenship Test** prep app built strictly around
 - **Spaced Review & Flashcards** powered by an FSRS-style Difficulty–Stability–Retrievability scheduler, confidence calibration, and **Starred Watchlist**
 - **Realistic Mock Exam & Proctored Final Exam** (17 general + 3 regional questions, 45-min timer, 15/20 pass mark, fullscreen + 3-strike focus guard, optional local-only webcam preview, and printable Readiness Seal)
 - **Pass 3× in a Row** readiness tracker & **30d / 14d / 4d** invite-window pace presets
+- **Mastery Map:** per-skill levels (Familiar / Proficient / Mastered) from attempts accuracy + live FSRS recall, with decay — Mastered drops back to Refresh when recall falls under 85%
+- **Coach Report:** a shareable one-page report (readiness, stuck skills with reasons, decaying skills, exam history, study habit, suggested focus) the learner can print or copy — no coach account, nothing leaves the device unless the learner shares it
 - **Dedicated Pages:** Landing, Home, Progress (KPIs), Review, Exam, Cards, Guide, Tools (**1,095-Day Physical Presence Calculator** & IRCC Test-Day Hub), and Research
 - **Installable PWA:** Includes `manifest.json` and offline-first `sw.js`
 

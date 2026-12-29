@@ -2712,6 +2712,7 @@
       <nav class="nav" aria-label="Main navigation">
         <button class="nav-btn active" data-view="dashboard" type="button">Home</button>
         <button class="nav-btn" data-view="progress" type="button">Progress</button>
+        <button class="nav-btn" data-view="coach" type="button">Coach</button>
         <button class="nav-btn" data-view="review" type="button">Review</button>
         <button class="nav-btn" data-view="exam" type="button">Exam</button>
         <button class="nav-btn" data-view="flashcards" type="button">Cards</button>
@@ -2874,6 +2875,7 @@
       </div>
 
       <div class="grid-4" id="statsGrid"></div>
+      <div class="card" id="masteryMapCard" style="margin-bottom:1.1rem;"><div id="masteryMapBody"></div></div>
       <div class="card smart-banner" id="smartLoopBanner" style="display:none;"></div>
       <div class="card process-card" id="processGoalCard">
         <div class="process-left">
@@ -2999,6 +3001,17 @@
     </section>
 
     <!-- SPACED REVIEW -->
+    <section id="view-coach" class="view">
+      <div class="toolbar">
+        <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+          <span class="pill green">Coach Report — shareable, generated on this device</span>
+          <span class="pill" id="coachPill">Private by default</span>
+        </div>
+        <button class="btn btn-sm" id="exitCoachBtn" type="button">← Back to Dashboard</button>
+      </div>
+      <div class="card" id="coachCard"></div>
+    </section>
+
     <section id="view-review" class="view">
       <div class="toolbar">
         <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
@@ -4412,6 +4425,8 @@
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
         document.querySelectorAll(".mobile-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
         if (name === "dashboard" || name === "progress") renderDashboard();
+        if (name === "progress") renderMasteryMap();
+        if (name === "coach") renderCoachReport();
         if (name === "review") renderReviewCard();
         if (name === "flashcards") renderFlashcard();
         if (name === "guide") renderStudyGuide();
@@ -5660,6 +5675,169 @@
       }
       document.getElementById("launchPretestBannerBtn").addEventListener("click", startPretest);
       document.getElementById("exitPretestBtn").addEventListener("click", () => switchView("dashboard"));
+
+      /* ---------------------------------------------------------------
+         Mastery Map (per-skill levels with FSRS decay) + Coach Report.
+         Skill = one (topic, chapter) cell of the question bank.
+         Levels use attempts accuracy + current retrievability (avgR).
+         Mastered also requires a passed mock on record, and decays:
+         avgR under 85% drops Mastered back with a Refresh flag.
+      --------------------------------------------------------------- */
+      function currentRecall(card) {
+        if (!card || !card.stability || card.stability <= 0 || !card.lastReviewAt) return 0;
+        const elapsed = Math.max(0, (Date.now() - card.lastReviewAt) / 86400000);
+        return fsrsRetrievability(elapsed, card.stability);
+      }
+
+      function computeSkills() {
+        const cells = {};
+        QUESTIONS.forEach((q) => {
+          const key = q.topic + "|" + q.chapter;
+          if (!cells[key]) cells[key] = { topic: q.topic, chapter: q.chapter, qs: [] };
+          cells[key].qs.push(q);
+        });
+        return Object.values(cells).map((cell) => {
+          let attempts = 0, correct = 0, seenCards = 0, rSum = 0, due = 0, fails = 0, missedExam = false;
+          cell.qs.forEach((q) => {
+            const c = getCardState(q.id);
+            if (c.seen > 0) {
+              seenCards += 1; attempts += c.seen; correct += c.correct;
+              rSum += currentRecall(c); fails += (c.failCount || 0);
+              if (c.missedInExam) missedExam = true;
+            }
+            if (c.dueAt > 0 && c.dueAt <= Date.now()) due += 1;
+          });
+          const acc = attempts ? Math.round((correct / attempts) * 100) : null;
+          const avgR = seenCards ? Math.round((rSum / seenCards) * 100) : null;
+          let level = "none", label = "Not started", refresh = false;
+          if (attempts > 0) {
+            const mockProven = (state.examPassStreak || 0) >= 1 || state.proctoredPassed;
+            if (acc >= 90 && attempts >= 10 && avgR >= 90 && mockProven) { level = "mast"; label = "Mastered"; }
+            else if (acc >= 80 && attempts >= 6 && avgR >= 80) { level = "prof"; label = "Proficient"; }
+            else { level = "fam"; label = "Familiar"; }
+            if (level === "mast" && avgR < 85) { level = "prof"; label = "Proficient"; refresh = true; }
+            else if (level === "prof" && due > 0 && avgR < 85) { refresh = true; }
+          }
+          const stuck = attempts >= 8 && acc !== null && acc < 60;
+          return { topic: cell.topic, chapter: cell.chapter, totalQs: cell.qs.length, attempts, correct, seenCards, acc, avgR, due, fails, missedExam, level, label, refresh, stuck };
+        }).sort((a, b) => (a.chapter - b.chapter) || a.topic.localeCompare(b.topic));
+      }
+
+      function skillBarPct(s) {
+        if (s.level === "mast") return 100;
+        if (s.acc === null) return 0;
+        return Math.max(0, Math.min(100, Math.min(s.acc, s.avgR || 0)));
+      }
+
+      function renderMasteryMap() {
+        const body = document.getElementById("masteryMapBody");
+        if (!body) return;
+        const skills = computeSkills();
+        const mastered = skills.filter((s) => s.level === "mast").length;
+        const decaying = skills.filter((s) => s.refresh);
+        const overall = skills.length ? Math.round((mastered / skills.length) * 100) : 0;
+        let html = '<div style="display:flex;align-items:baseline;gap:0.6rem;flex-wrap:wrap;">' +
+          '<h2 class="section-title" style="margin:0;">Mastery Map</h2>' +
+          '<span class="muted" style="font-size:0.85rem;">Per-skill levels · decay-aware (FSRS)</span></div>' +
+          '<div style="display:flex;align-items:baseline;gap:0.6rem;margin-top:0.7rem;flex-wrap:wrap;">' +
+          '<span style="font-size:1.5rem;font-weight:800;">' + mastered + ' of ' + skills.length + '</span><span>skills mastered</span>' +
+          '<span class="muted" style="margin-left:auto;font-size:0.85rem;">Overall mastery ' + overall + '%</span></div>' +
+          '<div style="height:10px;border-radius:6px;background:var(--surface-alt);overflow:hidden;margin-top:0.45rem;"><div style="height:100%;width:' + overall + '%;background:var(--success,#2e7d32);"></div></div>';
+        if (decaying.length) {
+          html += '<p class="muted" style="font-size:0.86rem;margin-top:0.55rem;">' + decaying.length + ' skill(s) decaying — they sit at the front of your Review queue until refreshed.</p>';
+        }
+        let lastTopic = null;
+        skills.forEach((s) => {
+          if (s.topic !== lastTopic) {
+            lastTopic = s.topic;
+            html += '<div style="margin-top:0.9rem;font-size:0.78rem;font-weight:700;letter-spacing:0.04em;" class="muted">' + s.topic.toUpperCase() + '</div>';
+          }
+          const pillBg = s.level === "mast" ? "var(--success,#2e7d32)" : s.level === "prof" ? "#2563eb" : s.refresh ? "#b26a00" : "var(--surface-alt)";
+          const pillFg = s.level === "none" ? "var(--text)" : "#fff";
+          const right = s.level === "none" ? "0 attempts"
+            : s.level === "mast" ? "Recall " + s.avgR + "%"
+            : skillBarPct(s) + "% to " + (s.level === "prof" ? "Mastered" : "Proficient") + (s.due ? " · " + s.due + " due" : "");
+          html += '<button type="button" data-skill-ch="' + s.chapter + '" style="display:flex;align-items:center;gap:0.6rem;width:100%;text-align:left;padding:0.55rem 0.2rem;background:none;border:none;border-bottom:1px solid var(--border);cursor:pointer;color:inherit;">' +
+            '<span style="flex:1;font-size:0.92rem;">Ch. ' + s.chapter + ' · ' + s.topic + '</span>' +
+            '<span style="font-size:0.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillFg + ';">' + (s.refresh ? "Refresh" : s.label) + '</span>' +
+            '<span class="muted" style="font-size:0.8rem;min-width:110px;text-align:right;">' + right + '</span></button>';
+        });
+        html += '<p class="muted" style="font-size:0.8rem;margin-top:0.6rem;">Levels use first answers in each session’s scoring data (attempts accuracy) plus current FSRS recall. Mastered must be proven in a passed mock, and is lost if recall decays under 85%. Tap a skill to practise its chapter.</p>';
+        body.innerHTML = html;
+        body.querySelectorAll("[data-skill-ch]").forEach((b) => b.addEventListener("click", () => {
+          const sel = document.getElementById("topicFilter");
+          if (sel) { sel.value = "CH:" + b.dataset.skillCh; buildReviewQueue(); }
+          switchView("review");
+        }));
+      }
+
+      function renderCoachReport() {
+        const card = document.getElementById("coachCard");
+        if (!card) return;
+        const skills = computeSkills();
+        const mastered = skills.filter((s) => s.level === "mast").length;
+        const stuck = skills.filter((s) => s.stuck);
+        const decaying = skills.filter((s) => s.refresh && !s.stuck);
+        const untouched = skills.filter((s) => s.level === "none");
+        const daysLeft = Math.ceil(getDaysUntilExam());
+        const le = state.lastExam;
+        const readiness = state.proctoredPassed ? "Ready — Proctored Final passed"
+          : (state.examPassStreak || 0) >= 3 ? "Ready — 3 mocks passed in a row"
+          : le && le.passed ? "Almost there — mocks passing, streak " + (state.examPassStreak || 0) + " of 3"
+          : state.totalAnswered > 0 ? "Building — no passed mock yet" : "Not started";
+        let html = '<h2 style="font-size:1.35rem;margin-bottom:0.3rem;">Coach Report</h2>' +
+          '<p class="muted" style="font-size:0.88rem;">Province: ' + (getSelectedProvince().name) + ' · Test date: ' + (state.examDate || "—") + ' (' + daysLeft + ' days left) · Generated on this device</p>' +
+          '<div style="margin-top:0.8rem;"><span style="font-size:1.05rem;font-weight:800;">Readiness: ' + readiness + '</span>' +
+          '<span class="muted" style="font-size:0.86rem;"> · Mastered ' + mastered + ' of ' + skills.length + ' skills</span></div>';
+        html += '<h3 style="margin-top:1.1rem;">Where the learner is stuck</h3>';
+        if (!stuck.length && !decaying.length && !untouched.length) {
+          html += '<p class="muted" style="font-size:0.9rem;">Nothing flagged — no skill under 60% accuracy, nothing decaying, every skill started.</p>';
+        }
+        stuck.forEach((s) => {
+          html += '<div style="padding:0.5rem 0;border-bottom:1px solid var(--border);"><strong>' + s.topic + ' · Ch. ' + s.chapter + '</strong> <span class="pill" style="background:#9e1b20;color:#fff;">Stuck</span>' +
+            '<div class="muted" style="font-size:0.86rem;">Accuracy ' + s.acc + '% over ' + s.attempts + ' attempts · ' + s.fails + ' failed reviews' + (s.missedExam ? ' · missed in a mock exam' : '') + '.</div></div>';
+        });
+        decaying.forEach((s) => {
+          html += '<div style="padding:0.5rem 0;border-bottom:1px solid var(--border);"><strong>' + s.topic + ' · Ch. ' + s.chapter + '</strong> <span class="pill" style="background:#b26a00;color:#fff;">Decaying</span>' +
+            '<div class="muted" style="font-size:0.86rem;">Recall down to ' + s.avgR + '% · ' + s.due + ' cards due. A short review restores it.</div></div>';
+        });
+        untouched.slice(0, 3).forEach((s) => {
+          html += '<div style="padding:0.5rem 0;border-bottom:1px solid var(--border);"><strong>' + s.topic + ' · Ch. ' + s.chapter + '</strong> <span class="pill">Not started</span>' +
+            '<div class="muted" style="font-size:0.86rem;">0 attempts with ' + daysLeft + ' days left.</div></div>';
+        });
+        html += '<h3 style="margin-top:1.1rem;">Exam history</h3>' +
+          (le
+            ? '<p style="font-size:0.92rem;">Last mock: <strong>' + le.score + ' / ' + le.total + ' — ' + (le.passed ? "Passed" : "Not yet") + '</strong> (' + (le.date || "") + ') · Pass streak: ' + (state.examPassStreak || 0) + ' / 3 · Proctored Final: ' + (state.proctoredPassed ? "Passed ✓" : "Not attempted") + '</p>'
+            : '<p class="muted" style="font-size:0.9rem;">No mock exam taken yet.</p>');
+        const daysStudied = Array.isArray(state.completedDays) ? state.completedDays.length : 0;
+        html += '<h3 style="margin-top:1.1rem;">Study habit</h3>' +
+          '<p style="font-size:0.92rem;">' + state.totalAnswered + ' questions answered · ' + (state.totalCorrect ? Math.round((state.totalCorrect / Math.max(state.totalAnswered, 1)) * 100) : 0) + '% overall accuracy · ' + daysStudied + ' study days completed · current streak ' + (state.streak || 0) + ' day(s)</p>';
+        const focus = stuck[0] || decaying[0] || untouched[0];
+        if (focus) {
+          html += '<div style="margin-top:1rem;background:var(--surface-alt);border-radius:10px;padding:0.8rem 1rem;font-size:0.9rem;"><strong>Suggested focus:</strong> ' +
+            (stuck[0] ? 'Work on ' + focus.topic + ' (Ch. ' + focus.chapter + ') — lowest accuracy on record. '
+              : decaying[0] ? 'Refresh ' + focus.topic + ' (Ch. ' + focus.chapter + ') before it decays further. '
+              : 'Open ' + focus.topic + ' (Ch. ' + focus.chapter + ') — still untouched. ') +
+            'Then a timed mock.</div>';
+        }
+        html += '<div class="actions" style="margin-top:1.1rem;"><button class="btn btn-primary" id="coachPrintBtn" type="button">Print / Save PDF</button>' +
+          '<button class="btn" id="coachCopyBtn" type="button">Copy Summary as Text</button></div>' +
+          '<p class="muted" style="font-size:0.8rem;margin-top:0.6rem;">The learner chose to share this report. Nothing leaves this device unless they print, save, or copy it — there is no coach account and no live tracking.</p>';
+        card.innerHTML = html;
+        document.getElementById("coachPrintBtn").addEventListener("click", () => window.print());
+        document.getElementById("coachCopyBtn").addEventListener("click", () => {
+          const lines = ["Coach Report — MapleRecall", "Readiness: " + readiness, "Mastered " + mastered + " of " + skills.length + " skills · Test in " + daysLeft + " days"];
+          stuck.forEach((s) => lines.push("STUCK: " + s.topic + " Ch." + s.chapter + " — " + s.acc + "% over " + s.attempts + " attempts"));
+          decaying.forEach((s) => lines.push("DECAYING: " + s.topic + " Ch." + s.chapter + " — recall " + s.avgR + "%"));
+          if (le) lines.push("Last mock: " + le.score + "/" + le.total + " " + (le.passed ? "Passed" : "Not yet"));
+          lines.push(state.totalAnswered + " questions answered · streak " + (state.streak || 0) + " day(s)");
+          const txt = lines.join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast("Coach summary copied")).catch(() => showToast("Copy failed — use Print instead"));
+          } else { showToast("Copy not available — use Print instead"); }
+        });
+      }
+      document.getElementById("exitCoachBtn").addEventListener("click", () => switchView("dashboard"));
 
       /* ---------------------------------------------------------------
          FSRS Controls

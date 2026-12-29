@@ -1,5 +1,5 @@
 // MapleRecall Service Worker — Offline-first cache for single-file static hosting
-const CACHE_NAME = "maplerecall-v1";
+const CACHE_NAME = "maplerecall-v2";
 const PRECACHE_URLS = [
   "./",
   "./canadian_citizenship_prep.html",
