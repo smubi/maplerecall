@@ -1,0 +1,429 @@
+[
+  {
+    "id": "pbc_mr_users",
+    "name": "users",
+    "type": "auth",
+    "system": false,
+    "listRule": "id = @request.auth.id || @request.auth.role = \"admin\"",
+    "viewRule": "id = @request.auth.id || @request.auth.role = \"admin\"",
+    "createRule": "@request.body.role:isset = false || @request.body.role = \"learner\"",
+    "updateRule": "id = @request.auth.id && (@request.body.role:isset = false || @request.body.role = role)",
+    "deleteRule": "id = @request.auth.id || @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "display_name",
+        "type": "text",
+        "required": false,
+        "max": 80
+      },
+      {
+        "name": "role",
+        "type": "select",
+        "required": true,
+        "maxSelect": 1,
+        "values": [
+          "learner",
+          "admin"
+        ]
+      },
+      {
+        "name": "province_code",
+        "type": "select",
+        "required": false,
+        "maxSelect": 1,
+        "values": [
+          "AB",
+          "BC",
+          "MB",
+          "NB",
+          "NL",
+          "NS",
+          "NT",
+          "NU",
+          "ON",
+          "PE",
+          "QC",
+          "SK",
+          "YT"
+        ]
+      },
+      {
+        "name": "daily_goal",
+        "type": "number",
+        "required": false,
+        "min": 1,
+        "max": 100,
+        "onlyInt": true
+      },
+      {
+        "name": "exam_date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "name": "streak_days",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "onlyInt": true
+      },
+      {
+        "name": "freeze_used_at",
+        "type": "date",
+        "required": false
+      },
+      {
+        "name": "pomo_focus_min",
+        "type": "number",
+        "required": false,
+        "min": 5,
+        "max": 60,
+        "onlyInt": true
+      },
+      {
+        "name": "pomo_break_min",
+        "type": "number",
+        "required": false,
+        "min": 1,
+        "max": 30,
+        "onlyInt": true
+      },
+      {
+        "name": "read_chapters",
+        "type": "json",
+        "required": false
+      },
+      {
+        "name": "guide_notes",
+        "type": "json",
+        "required": false
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX idx_users_role ON users (role)"
+    ]
+  },
+  {
+    "id": "pbc_mr_chapters",
+    "name": "chapters",
+    "type": "base",
+    "system": false,
+    "listRule": "is_active = true || @request.auth.role = \"admin\"",
+    "viewRule": "is_active = true || @request.auth.role = \"admin\"",
+    "createRule": "@request.auth.role = \"admin\"",
+    "updateRule": "@request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "num",
+        "type": "number",
+        "required": true,
+        "min": 1,
+        "max": 10,
+        "onlyInt": true
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "required": true,
+        "max": 140
+      },
+      {
+        "name": "topic",
+        "type": "text",
+        "required": true,
+        "max": 80
+      },
+      {
+        "name": "read_min",
+        "type": "number",
+        "required": false,
+        "min": 1,
+        "max": 60,
+        "onlyInt": true
+      },
+      {
+        "name": "summary",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "trap",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "official_url",
+        "type": "url",
+        "required": false
+      },
+      {
+        "name": "preq_json",
+        "type": "json",
+        "required": false
+      },
+      {
+        "name": "sections_json",
+        "type": "json",
+        "required": true
+      },
+      {
+        "name": "facts_json",
+        "type": "json",
+        "required": false
+      },
+      {
+        "name": "quick_checks_json",
+        "type": "json",
+        "required": false
+      },
+      {
+        "name": "sort_task_json",
+        "type": "json",
+        "required": false
+      },
+      {
+        "name": "version",
+        "type": "number",
+        "required": true,
+        "min": 1,
+        "onlyInt": true
+      },
+      {
+        "name": "is_active",
+        "type": "bool",
+        "required": false
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_chapters_num ON chapters (num)"
+    ]
+  },
+  {
+    "id": "pbc_mr_questions",
+    "name": "questions",
+    "type": "base",
+    "system": false,
+    "listRule": "is_active = true || @request.auth.role = \"admin\"",
+    "viewRule": "is_active = true || @request.auth.role = \"admin\"",
+    "createRule": "@request.auth.role = \"admin\"",
+    "updateRule": "@request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "qid",
+        "type": "text",
+        "required": true,
+        "max": 40
+      },
+      {
+        "name": "chapter",
+        "type": "number",
+        "required": true,
+        "min": 1,
+        "max": 10,
+        "onlyInt": true
+      },
+      {
+        "name": "topic",
+        "type": "select",
+        "required": true,
+        "maxSelect": 1,
+        "values": [
+          "Rights & Responsibilities",
+          "History & Key Dates",
+          "Government & Justice",
+          "Geography & Regional",
+          "Economy & Modern Canada",
+          "Symbols",
+          "Captions & Trap Details"
+        ]
+      },
+      {
+        "name": "q_type",
+        "type": "select",
+        "required": true,
+        "maxSelect": 1,
+        "values": [
+          "mcq",
+          "tf"
+        ]
+      },
+      {
+        "name": "prompt",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "options_json",
+        "type": "json",
+        "required": true
+      },
+      {
+        "name": "answer_index",
+        "type": "number",
+        "required": true,
+        "min": 0,
+        "max": 5,
+        "onlyInt": true
+      },
+      {
+        "name": "hint",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "explanation",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "alt_phrasings_json",
+        "type": "json",
+        "required": false
+      },
+      {
+        "name": "source_ref",
+        "type": "text",
+        "required": false,
+        "max": 160
+      },
+      {
+        "name": "version",
+        "type": "number",
+        "required": true,
+        "min": 1,
+        "onlyInt": true
+      },
+      {
+        "name": "is_active",
+        "type": "bool",
+        "required": false
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_questions_qid ON questions (qid)",
+      "CREATE INDEX idx_questions_chapter ON questions (chapter)",
+      "CREATE INDEX idx_questions_topic ON questions (topic)"
+    ]
+  },
+  {
+    "id": "pbc_mr_user_card_state",
+    "name": "user_card_state",
+    "type": "base",
+    "system": false,
+    "listRule": "user = @request.auth.id || @request.auth.role = \"admin\"",
+    "viewRule": "user = @request.auth.id || @request.auth.role = \"admin\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user = @request.auth.id",
+    "updateRule": "user = @request.auth.id",
+    "deleteRule": "user = @request.auth.id || @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "user",
+        "type": "relation",
+        "required": true,
+        "collectionId": "pbc_mr_users",
+        "maxSelect": 1,
+        "cascadeDelete": true
+      },
+      {
+        "name": "question_id",
+        "type": "text",
+        "required": true,
+        "max": 40
+      },
+      {
+        "name": "interval_days",
+        "type": "number",
+        "required": false,
+        "min": 0
+      },
+      {
+        "name": "ease",
+        "type": "number",
+        "required": false,
+        "min": 1.0
+      },
+      {
+        "name": "reps",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "onlyInt": true
+      },
+      {
+        "name": "due_at",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "onlyInt": true
+      },
+      {
+        "name": "seen",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "onlyInt": true
+      },
+      {
+        "name": "correct",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "onlyInt": true
+      },
+      {
+        "name": "fail_count",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "onlyInt": true
+      },
+      {
+        "name": "difficulty",
+        "type": "number",
+        "required": false,
+        "min": 1,
+        "max": 10
+      },
+      {
+        "name": "stability",
+        "type": "number",
+        "required": false,
+        "min": 0
+      },
+      {
+        "name": "hypercorrect",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "lucky_correct",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "missed_in_exam",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "user_note",
+        "type": "text",
+        "required": false,
+        "max": 1000
+      },
+      {
+        "name": "client_updated_at",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "onlyInt": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_user_question ON user_card_state (user, question_id)",
+      "CREATE INDEX idx_user_due ON user_card_state (user, due_at)"
+    ]
+  }
+]

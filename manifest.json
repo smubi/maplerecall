@@ -1,0 +1,19 @@
+{
+  "name": "MapleRecall — Canadian Citizenship Test Prep",
+  "short_name": "MapleRecall",
+  "description": "Free, offline-ready Canadian Citizenship Test prep based strictly on Discover Canada. 306 practice questions, 10 interactive chapters, mock exams, and a proctored final dress rehearsal.",
+  "start_url": "./canadian_citizenship_prep.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f0e6",
+  "theme_color": "#9e1b20",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%239e1b20'/%3E%3Cpath fill='%23fffdf8' d='M96 30l12 31 24-9-11 26 29 7-18 19 8 15-31-3 3 27-16-4-16 4 3-27-31 3 8-15-18-19 29-7-11-26 24 9z'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

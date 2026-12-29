@@ -1,0 +1,1010 @@
+[
+  {
+    "num": 1,
+    "title": "Rights and Responsibilities",
+    "topic": "Rights & Responsibilities",
+    "read_min": 4,
+    "summary": "Canadian citizenship comes with legal rights rooted in history and secured by the Constitution Act, 1982, balanced with everyday responsibilities to obey the law and strengthen the community.",
+    "trap": "Serving on a jury is legally mandatory when summoned, whereas joining the military is voluntary.",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/rights-resonsibilities-citizenship.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "Sources of Rights & the Magna Carta Tradition",
+        "body": "Canadian rights grew over centuries out of English common law, the French civil law tradition, and Indigenous legal relationships. The Charter of Rights and Freedoms (1982) begins with the supremacy of God and the rule of law and echoes principles going back to Magna Carta (1215), such as habeas corpus—the right to challenge unlawful detention."
+      },
+      {
+        "heading": "Fundamental Freedoms & Charter Rights",
+        "body": "Every person in Canada enjoys core Charter protections, while citizens hold added political rights (voting and running in elections, plus entering/leaving Canada freely).",
+        "bullets": [
+          "Four fundamental freedoms: conscience and religion; thought, belief, opinion and expression (including speech and the press); peaceful assembly; and association.",
+          "Mobility rights: Canadians can live and work anywhere in Canada and apply for a Canadian passport.",
+          "Aboriginal peoples' rights: The Charter does not take away treaty or Aboriginal rights.",
+          "Official language rights: English and French hold equal status in Parliament and federal institutions.",
+          "Equality rights & multiculturalism: Men and women are equal under the law, and Canada values pluralism—though cultural tolerance never excuses spousal abuse, honour killings, forced marriage, FGM, or other gender-based violence."
+        ]
+      },
+      {
+        "heading": "Six Core Responsibilities of Citizenship",
+        "body": "In Canada, rights are paired with civic duties that keep society peaceful, fair, and prosperous:",
+        "bullets": [
+          "Obeying the law: No individual or group is above the law (the rule of law).",
+          "Taking responsibility for oneself and one's family: Working, caring for family, and supporting yourself to the best of your ability.",
+          "Serving on a jury: When legally summoned, citizens must serve so the courts have impartial juries.",
+          "Voting in elections: Citizens have the responsibility to vote in federal, provincial/territorial, and local elections.",
+          "Helping others in the community: Volunteering time to charities, schools, food banks, or helping newcomers settle.",
+          "Protecting heritage and environment: Avoiding waste and pollution and preserving natural and historic sites."
+        ]
+      },
+      {
+        "heading": "Defending Canada",
+        "body": "Canada does not have compulsory military service (conscription). However, citizens may choose to serve in the Canadian Armed Forces (Regular Force or Reserve), the Coast Guard, or local emergency services such as police and fire departments."
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Charter Enacted",
+        "value": "Constitution Act, 1982 (signed April 17, 1982)."
+      },
+      {
+        "label": "Habeas Corpus",
+        "value": "Right to challenge unlawful detention in court."
+      },
+      {
+        "label": "Compulsory Service?",
+        "value": "No mandatory military draft; serving on a jury IS legally required if called."
+      },
+      {
+        "label": "Gender Equality",
+        "value": "Barbaric cultural practices are strictly illegal under Canadian criminal law."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "text",
+        "q": "What does habeas corpus protect you against?",
+        "a": "Unlawful detention—you have the right to challenge it in court."
+      },
+      {
+        "type": "chips",
+        "q": "Tap the 4 fundamental freedoms in the Charter:",
+        "opts": [
+          "Conscience & religion",
+          "Free housing",
+          "Thought, belief, opinion & expression",
+          "Peaceful assembly",
+          "Mandatory voting",
+          "Association"
+        ],
+        "correct": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "a": "Conscience & religion; thought/belief/opinion/expression; peaceful assembly; association."
+      },
+      {
+        "type": "tf",
+        "q": "Serving on a jury is optional if you are busy.",
+        "ans": false,
+        "a": "False—citizens are legally required to serve on a jury when summoned."
+      },
+      {
+        "type": "tf",
+        "q": "Canada currently has compulsory military service.",
+        "ans": false,
+        "a": "False—military service in the Canadian Armed Forces is voluntary."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 2,
+    "title": "Who We Are",
+    "topic": "Rights & Responsibilities",
+    "read_min": 4,
+    "summary": "Canada is a land of three founding peoples—Aboriginal (Indigenous), French, and British—enriched by centuries of immigration from across the globe. It is the only constitutional monarchy in North America.",
+    "trap": "Watch the difference between 'only officially bilingual province' (New Brunswick) and the province with the most French speakers (Quebec).",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/who-are-canadians.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "The Three Founding Peoples",
+        "body": "Indigenous peoples lived across North America for thousands of years before European explorers arrived. Their descendants, along with French-speaking and English-speaking settlers, formed the foundations of modern Canada.",
+        "bullets": [
+          "First Nations (~65% of Aboriginal population): Hundreds of diverse communities across Canada; formerly referred to as Indians in older laws.",
+          "Métis (~30%): Distinct people of mixed First Nations and European (mainly French and Scottish) ancestry, primarily in the Prairie provinces, with their own dialect, Michif.",
+          "Inuit (~4%): Indigenous people of the Arctic meaning 'the people' in Inuktitut, living across Nunavut, Northwest Territories, northern Quebec, and Labrador."
+        ]
+      },
+      {
+        "heading": "English and French Canada",
+        "body": "English and French are Canada's two official languages. Most English-speaking Canadians trace roots to Britain, Ireland, and later immigration worldwide, while roughly 7 million Francophones live mostly in Quebec, with important Acadian and Francophone communities in New Brunswick (the only officially bilingual province), Ontario, and Manitoba."
+      },
+      {
+        "heading": "Diversity & Shared Identity",
+        "body": "Most Canadians today were born in Canada, yet millions of newcomers over the past 200 years—from Europe, Asia, Africa, the Caribbean, the Middle East, and Latin America—have shaped the nation. Former Governor General John Buchan described this ideal as 'unity in diversity': immigrant groups retain their heritage while embracing shared democratic values like equality, tolerance, and the rule of law."
+      },
+      {
+        "heading": "Equality Under the Law",
+        "body": "Discover Canada highlights that Canada's diversity includes gay and lesbian Canadians, who receive full protection and equal treatment under Canadian law, including access to civil marriage, as well as Canadians of African descent descended from Black Loyalists and refugees who escaped slavery."
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Aboriginal Shares",
+        "value": "First Nations ~65%, Métis ~30%, Inuit ~4% (approx. figures in Discover Canada)."
+      },
+      {
+        "label": "Only Bilingual Province",
+        "value": "New Brunswick (English & French)."
+      },
+      {
+        "label": "Métis Dialect",
+        "value": "Michif (blends French and Indigenous languages)."
+      },
+      {
+        "label": "Largest Source Region",
+        "value": "Since the 1970s, most immigrants to Canada have come from Asia."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "choice",
+        "q": "Which Aboriginal group makes up ~30% and speaks Michif?",
+        "opts": [
+          "Inuit",
+          "The Métis",
+          "First Nations"
+        ],
+        "ans": 1,
+        "a": "The Métis."
+      },
+      {
+        "type": "choice",
+        "q": "Which province is Canada's only officially bilingual province?",
+        "opts": [
+          "Quebec",
+          "Ontario",
+          "New Brunswick",
+          "Manitoba"
+        ],
+        "ans": 2,
+        "a": "New Brunswick."
+      },
+      {
+        "type": "choice",
+        "q": "Who used the phrase 'unity in diversity'?",
+        "opts": [
+          "John Buchan",
+          "John A. Macdonald",
+          "Wilfrid Laurier"
+        ],
+        "ans": 0,
+        "a": "Former Governor General John Buchan (1st Baron Tweedsmuir)."
+      },
+      {
+        "type": "tf",
+        "q": "Gay and lesbian Canadians have full legal equality, including civil marriage.",
+        "ans": true,
+        "a": "True—protected equally under Canadian law."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 3,
+    "title": "Canada's History",
+    "topic": "History & Key Dates",
+    "read_min": 6,
+    "summary": "Canada's story moves chronologically from early Indigenous societies and European exploration, through French-British rivalry, Confederation in 1867, western expansion, and Canada's defining role in both World Wars.",
+    "trap": "The 1774 Quebec Act kept British CRIMINAL law and restored French CIVIL law. Also keep 1916 (Manitoba women vote), 1918 (federal women vote), and 1940 (Quebec women vote) distinct.",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "Early Indigenous Nations & European Arrival",
+        "body": "Before contact, Indigenous nations adapted to their environments: Huron-Wendat and Iroquois farmed and hunted around the Great Lakes; Cree and Dene lived as hunter-gatherers in the Northwest; the Sioux followed the bison; the Inuit relied on Arctic wildlife; and West Coast peoples dried and smoked fish. European arrival brought trade, alliances, and devastating diseases.",
+        "bullets": [
+          "~1000 AD: Vikings from Iceland reach Newfoundland (L'Anse aux Meadows).",
+          "1497: John Cabot maps the East Coast and claims land for England.",
+          "1534–1542: Jacques Cartier explores the St. Lawrence; hears the Iroquoian word 'kanata' (village), giving Canada its name.",
+          "1604 & 1608: Pierre de Monts and Samuel de Champlain establish Port-Royal (Acadia) and Quebec City."
+        ]
+      },
+      {
+        "heading": "Struggle for a Continent & Accommodation",
+        "body": "In 1670, the Hudson's Bay Company received exclusive trading rights over the Hudson Bay watershed, competing with Montreal voyageurs. In 1759, British forces defeated the French at the Battle of the Plains of Abraham in Quebec City; both commanders (Wolfe and Montcalm) died in battle. To govern the French-speaking Catholic majority peacefully, Britain passed the Quebec Act of 1774—protecting religious freedom for Catholics, allowing them to hold public office, and restoring French civil law while keeping British criminal law."
+      },
+      {
+        "heading": "United Empire Loyalists, War of 1812 & Responsible Government",
+        "body": "After the American Revolution (1776), over 40,000 Loyalists (including thousands of Black Loyalists) fled north. The Constitutional Act of 1791 divided Quebec into Upper Canada (English-speaking) and Lower Canada (French-speaking), introducing elected assemblies and making the name 'Canada' official. During the War of 1812, British, Canadian, and First Nations forces (including Sir Isaac Brock, Chief Tecumseh, and heroine Laura Secord) repelled American invasions. Following rebellions in 1837–38, Lord Durham recommended uniting the Canadas and granting responsible government—achieved in Nova Scotia (1847–48) and the Province of Canada (1848–49)."
+      },
+      {
+        "heading": "Confederation (1867) & Expansion",
+        "body": "From 1864 to 1867, Fathers of Confederation negotiated a new federal nation. On July 1, 1867, the British North America Act created the Dominion of Canada with four original provinces: Ontario, Quebec, Nova Scotia, and New Brunswick. Sir John A. Macdonald became Canada's first Prime Minister, and Sir George-Étienne Cartier was a key architect from Quebec.",
+        "bullets": [
+          "1870: Manitoba and Northwest Territories join (following Louis Riel's Red River Resistance).",
+          "1871: British Columbia joins (promised a transcontinental railway, completed in 1885).",
+          "1873: Prince Edward Island joins; North West Mounted Police (later RCMP) established.",
+          "1898: Yukon Territory created during the Klondike Gold Rush.",
+          "1905: Alberta and Saskatchewan join.",
+          "1949: Newfoundland joins as the 10th province.",
+          "1999: Nunavut is created in the eastern Arctic."
+        ]
+      },
+      {
+        "heading": "World Wars & Women's Suffrage",
+        "body": "Over 600,000 Canadians served in WWI (1914–18). The victory at Vimy Ridge (April 9, 1917) forged national pride, and Sir Arthur Currie became Canada's greatest soldier. In WWII (1939–45), more than one million Canadians served; Canadians fought at Dieppe (1942), stormed Juno Beach on D-Day (June 6, 1944), and liberated the Netherlands. Meanwhile, women's suffrage grew under leaders like Dr. Emily Stowe: Manitoba became the first province to grant women the vote in 1916, most women won the federal vote in 1918, Agnes Macphail became the first woman MP (1921), and Quebec granted women the provincial vote in 1940."
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Origin of 'Canada'",
+        "value": "From Iroquoian word 'kanata' meaning 'village' (1534)."
+      },
+      {
+        "label": "Original 4 (1867)",
+        "value": "Ontario, Quebec, Nova Scotia, New Brunswick."
+      },
+      {
+        "label": "CPR Completed",
+        "value": "November 7, 1885 (linked East and West coasts)."
+      },
+      {
+        "label": "Vimy Ridge & D-Day",
+        "value": "Vimy Ridge: April 9, 1917; Juno Beach: June 6, 1944."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "choice",
+        "q": "Which explorer heard the Iroquoian word 'kanata'?",
+        "opts": [
+          "John Cabot",
+          "Jacques Cartier",
+          "Samuel de Champlain"
+        ],
+        "ans": 1,
+        "a": "Jacques Cartier (1534)."
+      },
+      {
+        "type": "blank",
+        "q": "The _______ Act of 1774 kept British criminal law and restored French civil law.",
+        "accept": [
+          "quebec"
+        ],
+        "ph": "Act name",
+        "a": "The Quebec Act of 1774."
+      },
+      {
+        "type": "blank",
+        "q": "The Constitutional Act of ____ split Quebec into Upper and Lower Canada.",
+        "accept": [
+          "1791"
+        ],
+        "ph": "Year",
+        "a": "The Constitutional Act of 1791."
+      },
+      {
+        "type": "choice",
+        "q": "Which province joined Confederation last, in 1949?",
+        "opts": [
+          "Alberta",
+          "British Columbia",
+          "Newfoundland and Labrador",
+          "Prince Edward Island"
+        ],
+        "ans": 2,
+        "a": "Newfoundland (now Newfoundland and Labrador)."
+      },
+      {
+        "type": "blank",
+        "q": "Canada's first woman Member of Parliament (1921) was Agnes ________.",
+        "accept": [
+          "macphail"
+        ],
+        "ph": "Last name",
+        "a": "Agnes Macphail."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 4,
+    "title": "Modern Canada",
+    "topic": "Economy & Modern Canada",
+    "read_min": 4,
+    "summary": "Following World War II, Canada grew into a confident, prosperous democracy known for universal social programs, international peacekeeping, vibrant arts and sports, and breakthrough scientific inventions.",
+    "trap": "Discover Canada tests inventors directly—pair Canadarm with SPAR/NRC, pacemaker with John A. Hopps, snowmobile with Bombardier, and insulin with Banting & Best.",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/modern-canada.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "Postwar Prosperity & Social Safety Net",
+        "body": "Trade liberalization (GATT, now WTO) and the discovery of Alberta oil in 1947 fueled rapid postwar growth. Canada built key national programs including Unemployment/Employment Insurance (1940), Old Age Security (starting in 1927), and the Canada and Quebec Pension Plans (1965), alongside publicly funded healthcare and education."
+      },
+      {
+        "heading": "International Role & Peacekeeping",
+        "body": "Canada helped shape postwar alliances including the United Nations (UN), NATO, the Commonwealth, and La Francophonie. Canadians served on dozens of UN peacekeeping missions worldwide—from Egypt, Cyprus, and Haiti to the former Yugoslavia—and in operations in Afghanistan."
+      },
+      {
+        "heading": "Quebec, Bilingualism & the Constitution",
+        "body": "During the 1960s Quiet Revolution, Quebec experienced rapid modernization and rising calls for sovereignty. Parliament created the Royal Commission on Bilingualism and Biculturalism (1963), leading to the Official Languages Act (1969). In 1982, the Constitution was patriated with the Charter of Rights and Freedoms (without Quebec's agreement), and Quebec voters narrowly rejected sovereignty in referendums in 1980 and 1995."
+      },
+      {
+        "heading": "Voting Rights & Iconic Canadians",
+        "body": "Canada gradually eliminated barriers to the ballot box: Canadians of Asian origin received the vote by 1948 (Japanese-Canadians last), and First Nations/Aboriginal peoples gained the unrestricted federal vote in 1960. Canadian inventors changed global life:",
+        "bullets": [
+          "Alexander Graham Bell — conceived the telephone at his summer home in Canada.",
+          "Joseph-Armand Bombardier — invented the snowmobile.",
+          "Sir Frederick Banting & Charles Best — discovered insulin (Nobel Prize).",
+          "Dr. John A. Hopps — invented the first cardiac pacemaker.",
+          "SPAR Aerospace & NRC — built the Canadarm robotic space arm.",
+          "James Naismith — invented basketball (1891).",
+          "Terry Fox — began the Marathon of Hope on April 12, 1980 in St. John's, NL."
+        ]
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Aboriginal Vote",
+        "value": "1960 (unrestricted federal vote)."
+      },
+      {
+        "label": "Asian-Canadian Vote",
+        "value": "Completed in 1948 (Japanese-Canadians)."
+      },
+      {
+        "label": "Group of Seven",
+        "value": "Famous early-1900s painters capturing rugged Canadian landscapes."
+      },
+      {
+        "label": "Refugee Welcome",
+        "value": "~37,000 Hungarian refugees welcomed after 1956 uprising."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "blank",
+        "q": "Employment (Unemployment) Insurance was introduced in ____.",
+        "accept": [
+          "1940"
+        ],
+        "ph": "Year",
+        "a": "1940."
+      },
+      {
+        "type": "chips",
+        "q": "Tap the international organizations Canada helped shape after WWII:",
+        "opts": [
+          "United Nations (UN)",
+          "OPEC",
+          "NATO",
+          "The Commonwealth",
+          "ASEAN",
+          "La Francophonie"
+        ],
+        "correct": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "a": "United Nations (UN), NATO, the Commonwealth, and La Francophonie."
+      },
+      {
+        "type": "blank",
+        "q": "Quebec's two sovereignty referendums took place in 1980 and ____.",
+        "accept": [
+          "1995"
+        ],
+        "ph": "Year",
+        "a": "1980 and 1995 (both rejected sovereignty)."
+      },
+      {
+        "type": "choice",
+        "q": "Who started the Marathon of Hope in April 1980?",
+        "opts": [
+          "Rick Hansen",
+          "Terry Fox",
+          "Tommy Douglas"
+        ],
+        "ans": 1,
+        "a": "Terry Fox (starting in St. John's, Newfoundland)."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 5,
+    "title": "How Canadians Govern Themselves",
+    "topic": "Government & Justice",
+    "read_min": 5,
+    "summary": "Canada's government rests on three pillars: it is a federal state, a parliamentary democracy, and a constitutional monarchy. Understanding who holds each power is heavily tested on the citizenship exam.",
+    "trap": "Do not confuse Head of State (Sovereign / Governor General) with Head of Government (Prime Minister). A bill only becomes law after BOTH Houses pass it AND it gets Royal Assent.",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/how-canadians-govern-themselves.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "1. Federal State (Division of Powers)",
+        "body": "The Constitution Act, 1867 (formerly the BNA Act) divides responsibilities across levels of government:",
+        "bullets": [
+          "Federal government: Defence, foreign policy, interprovincial trade and communications, currency, navigation, criminal law, and citizenship.",
+          "Provincial governments: Education, healthcare, natural resources, highways, property and civil rights, and municipal government.",
+          "Shared responsibilities: Agriculture and immigration.",
+          "Territories: Carry out many similar functions to provinces, with elected assemblies."
+        ]
+      },
+      {
+        "heading": "2. Parliamentary Democracy & Making Laws",
+        "body": "Parliament has three parts: the Sovereign (King/Queen), the Senate (appointed by the Governor General on the PM's advice; serve until age 75), and the House of Commons (elected MPs, traditionally every 4 years). Cabinet ministers must keep the 'confidence of the House'—if they lose a confidence vote, the government resigns or an election is called.",
+        "bullets": [
+          "Step 1 First Reading: Bill is introduced and printed.",
+          "Step 2 Second Reading: Members debate the bill's principle.",
+          "Step 3 Committee Stage: Clause-by-clause review.",
+          "Step 4 Report Stage: Further amendments may be proposed.",
+          "Step 5 Third Reading: Final debate and vote in the House.",
+          "Step 6 Senate: Repeats a similar review process.",
+          "Step 7 Royal Assent: Governor General signs on behalf of the Sovereign—now it is law."
+        ]
+      },
+      {
+        "heading": "3. Constitutional Monarchy",
+        "body": "The Sovereign is Canada's Head of State and symbolizes unity, history, and non-partisan continuity above politics. The Governor General represents the Sovereign federally (appointed typically for 5 years), and Lieutenant Governors represent the Sovereign in each province. The Prime Minister (and each Premier provincially) is the Head of Government who actually directs policy and operations."
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Head of State",
+        "value": "The Sovereign (represented by the Governor General)."
+      },
+      {
+        "label": "Head of Government",
+        "value": "The Prime Minister (selects Cabinet ministers)."
+      },
+      {
+        "label": "Senators Serve Until",
+        "value": "Age 75 (appointed, not elected)."
+      },
+      {
+        "label": "Shared Powers",
+        "value": "Agriculture and immigration."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "chips",
+        "q": "Tap the 2 powers shared by federal and provincial governments:",
+        "opts": [
+          "National defence",
+          "Agriculture",
+          "Currency",
+          "Immigration",
+          "Foreign policy"
+        ],
+        "correct": [
+          1,
+          3
+        ],
+        "a": "Agriculture and immigration."
+      },
+      {
+        "type": "blank",
+        "q": "Cabinet ministers must maintain the '__________ of the House' to stay in power.",
+        "accept": [
+          "confidence"
+        ],
+        "ph": "One word",
+        "a": "The 'confidence of the House' (House of Commons)."
+      },
+      {
+        "type": "choice",
+        "q": "Who represents the Sovereign at the federal vs. provincial level?",
+        "opts": [
+          "Governor General / Lieutenant Governor",
+          "Prime Minister / Premier",
+          "Speaker / Chief Justice"
+        ],
+        "ans": 0,
+        "a": "Governor General (federal) and Lieutenant Governor (provincial)."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 6,
+    "title": "Federal Elections",
+    "topic": "Government & Justice",
+    "read_min": 4,
+    "summary": "Canadians choose Members of Parliament (MPs) in local electoral districts (ridings) by secret ballot. Whichever candidate gets the most votes wins the seat, and Elections Canada runs the impartial process.",
+    "trap": "Do not confuse majority vs. minority government, or forget Ontario uses MPPs, Quebec uses MNAs, and NL uses MHAs.",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/federal-elections.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "Voting Eligibility & Running for Office",
+        "body": "To vote in a federal election or referendum, you must meet three requirements: be a Canadian citizen, be at least 18 years old on voting day, and be on the voters' list (National Register of Electors). Any Canadian citizen aged 18 or older may also run as a candidate."
+      },
+      {
+        "heading": "How Voting Works on Election Day",
+        "body": "Before voting day, registered electors receive a Voter Information Card telling them when and where to vote. If you cannot attend on election day, you can vote at an advance poll or by special ballot.",
+        "bullets": [
+          "Bring proof of identity and address (plus your Voter Information Card if you have it).",
+          "Go behind the voting screen and mark an 'X' in the circle beside one candidate.",
+          "Voting is strictly secret—nobody may watch you or require you to reveal how you voted.",
+          "Fold the ballot, hand it to the poll official to remove the counterfoil number, and deposit it in the ballot box."
+        ]
+      },
+      {
+        "heading": "Forming Government & Opposition",
+        "body": "The party winning the most seats usually forms government; its leader is invited by the Governor General to become Prime Minister. With more than half the seats, it forms a majority government; with fewer than half, a minority government. The largest non-governing party forms the Official Opposition ('His Majesty's Loyal Opposition'), whose role is to peacefully oppose or improve government proposals."
+      },
+      {
+        "heading": "Provincial & Territorial Representative Titles",
+        "body": "Federal representatives are called Members of Parliament (MPs). Provincial and territorial elected members use different titles depending on where you live:",
+        "bullets": [
+          "MLAs (Members of the Legislative Assembly) — most provinces & territories.",
+          "MNAs (Members of the National Assembly) — Quebec.",
+          "MPPs (Members of the Provincial Parliament) — Ontario.",
+          "MHAs (Members of the House of Assembly) — Newfoundland and Labrador."
+        ]
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Minimum Voting Age",
+        "value": "18 years old on voting day (citizens only)."
+      },
+      {
+        "label": "Ballot Mark",
+        "value": "Mark an 'X' in secret behind a privacy screen."
+      },
+      {
+        "label": "Election Agency",
+        "value": "Elections Canada (non-partisan, 1-800-463-6868)."
+      },
+      {
+        "label": "Ballot Secrecy",
+        "value": "Secret ballot applies to federal, provincial, and municipal elections."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "chips",
+        "q": "Tap the 3 requirements to vote in a federal election:",
+        "opts": [
+          "Canadian citizen",
+          "Own a home",
+          "18+ on voting day",
+          "On the voters' list",
+          "Fluent in both languages"
+        ],
+        "correct": [
+          0,
+          2,
+          3
+        ],
+        "a": "Canadian citizen, 18+ on voting day, and on the voters' list."
+      },
+      {
+        "type": "tf",
+        "q": "A poll worker is allowed to watch you mark your ballot if needed.",
+        "ans": false,
+        "a": "False—voting in Canada is strictly by secret ballot."
+      },
+      {
+        "type": "text",
+        "q": "What is the difference between a majority and a minority government?",
+        "a": "Majority holds more than half the seats; minority holds fewer than half."
+      },
+      {
+        "type": "choice",
+        "q": "What are provincial representatives called in Ontario?",
+        "opts": [
+          "MLAs",
+          "MPPs",
+          "MNAs"
+        ],
+        "ans": 1,
+        "a": "Members of the Provincial Parliament (MPPs)."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 7,
+    "title": "The Justice System",
+    "topic": "Government & Justice",
+    "read_min": 3,
+    "summary": "Canada's justice system guarantees due process and the rule of law—everyone must obey the law, including judges, politicians, and police. Blindfolded Lady Justice represents impartial fairness based strictly on the facts.",
+    "trap": "The RCMP does NOT serve as the provincial police in Ontario or Quebec—only in the other provinces, the territories, and some municipalities.",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/justice-system.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "Rule of Law, Due Process & Presumption of Innocence",
+        "body": "Two foundational principles protect everyone in Canada: the presumption of innocence (you are innocent until proven guilty in court) and due process (the government must respect every legal right a person is entitled to under the law). Laws are written rules made by elected representatives, interpreted by courts, and enforced by police."
+      },
+      {
+        "heading": "The Court System",
+        "body": "Canadian courts are arranged in tiers to resolve criminal and civil disputes peacefully:",
+        "bullets": [
+          "Supreme Court of Canada: The highest court in the land (9 judges).",
+          "Federal Court of Canada: Deals with matters concerning the federal government.",
+          "Provincial courts: Appeal courts and trial courts (often called Court of King's Bench or Superior Court), plus lower courts for lesser offences, family, traffic, and small claims."
+        ]
+      },
+      {
+        "heading": "Police Forces & Getting Legal Help",
+        "body": "Police keep people safe, enforce laws, and are accountable to the public—you can question or report police conduct through formal review processes. Most communities also offer free or low-cost Legal Aid for people who cannot afford a lawyer.",
+        "bullets": [
+          "RCMP (Royal Canadian Mounted Police): Enforces federal law everywhere and acts as provincial police in all provinces and territories EXCEPT Ontario and Quebec.",
+          "Provincial police: Ontario Provincial Police (OPP) and Sûreté du Québec.",
+          "Municipal police: Local police services in cities and towns across Canada."
+        ]
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Highest Court",
+        "value": "Supreme Court of Canada (9 justices)."
+      },
+      {
+        "label": "Two Law Systems",
+        "value": "Common law outside Quebec; civil law in Quebec (criminal law is federal everywhere)."
+      },
+      {
+        "label": "Provincial Police Only",
+        "value": "Ontario (OPP) and Quebec (Sûreté du Québec)."
+      },
+      {
+        "label": "Lady Justice",
+        "value": "Blindfold symbolizes impartiality—decisions rest only on facts."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "text",
+        "q": "What does 'presumption of innocence' mean?",
+        "a": "Everyone is presumed innocent until proven guilty in court."
+      },
+      {
+        "type": "blank",
+        "q": "How many justices sit on the Supreme Court of Canada?",
+        "accept": [
+          "9",
+          "nine"
+        ],
+        "ph": "Number",
+        "a": "9 justices."
+      },
+      {
+        "type": "chips",
+        "q": "Tap the 2 provinces that do NOT use the RCMP as provincial police:",
+        "opts": [
+          "Alberta",
+          "Ontario",
+          "Manitoba",
+          "Quebec",
+          "Nova Scotia"
+        ],
+        "correct": [
+          1,
+          3
+        ],
+        "a": "Ontario (OPP) and Quebec (Sûreté du Québec)."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 8,
+    "title": "Canadian Symbols",
+    "topic": "Symbols",
+    "read_min": 4,
+    "summary": "Canada's symbols—from the maple leaf flag and the beaver to the Peace Tower and the Victoria Cross—express shared heritage from Indigenous, French, and British traditions.",
+    "trap": "Only the Library of Parliament survived the 1916 fire. Do not confuse 'O Canada' (national anthem, 1980) with 'God Save the King' (royal anthem).",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadian-symbols.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "The Crown, Flags & National Colours",
+        "body": "The Canadian Crown symbolizes government authority, Parliament, the courts, police, and the Armed Forces. Canada's national colours—red and white—were proclaimed by King George V in 1921 (from France and England). The red-white-red Maple Leaf Flag was first raised on February 15, 1965, inspired by the Royal Military College flag in Kingston; before that, the Canadian Red Ensign served for about 100 years."
+      },
+      {
+        "heading": "Coat of Arms, Motto & Parliament Buildings",
+        "body": "Adopted after WWI, Canada's Coat of Arms carries symbols of England, France, Scotland, Ireland, and red maple leaves, along with the Latin motto 'A Mari Usque Ad Mare' ('From sea to sea'). Parliament's Gothic Revival buildings opened in the 1860s; an accidental fire destroyed Centre Block in 1916 (rebuilt in 1922), leaving only the original Library intact. The Peace Tower (1927) houses the Memorial Chamber and the Books of Remembrance."
+      },
+      {
+        "heading": "Maple Leaf, Fleur-de-lys, Beaver & Anthems",
+        "body": "Maple leaves were used by French-Canadians in the 1700s and appeared on soldier uniforms from the 1850s. The fleur-de-lys represents French heritage and appears on Quebec's flag (1948). The beaver—an industrious symbol of the fur trade—appears on the 5-cent coin (nickel). 'O Canada' became the official national anthem in 1980, while 'God Save the King' is the Royal Anthem."
+      },
+      {
+        "heading": "Honours, Sports & Holidays",
+        "body": "Canada's highest military honour for valour in battle is the Victoria Cross (V.C.). The Order of Canada (established 1967) honours citizens for outstanding achievement. Hockey is the official winter sport and lacrosse is the official summer sport. Remembrance Day (November 11) honours fallen soldiers with the red poppy."
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Flag Adopted",
+        "value": "1965 (replaced the Canadian Red Ensign)."
+      },
+      {
+        "label": "National Motto",
+        "value": "A Mari Usque Ad Mare ('From sea to sea')."
+      },
+      {
+        "label": "Order of Canada",
+        "value": "Established in 1967 (centennial year)."
+      },
+      {
+        "label": "National Sports",
+        "value": "Hockey (winter) and lacrosse (summer)."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "blank",
+        "q": "Red and white were proclaimed Canada's national colours in ____.",
+        "accept": [
+          "1921"
+        ],
+        "ph": "Year",
+        "a": "1921 (by King George V)."
+      },
+      {
+        "type": "choice",
+        "q": "What part of the original Parliament Buildings survived the 1916 fire?",
+        "opts": [
+          "The Peace Tower",
+          "The Library of Parliament",
+          "The Senate Chamber"
+        ],
+        "ans": 1,
+        "a": "The Library of Parliament."
+      },
+      {
+        "type": "choice",
+        "q": "Which coin features the beaver?",
+        "opts": [
+          "5-cent coin (nickel)",
+          "10-cent coin (dime)",
+          "25-cent coin (quarter)"
+        ],
+        "ans": 0,
+        "a": "The 5-cent coin (nickel)."
+      },
+      {
+        "type": "choice",
+        "q": "What is Canada's official summer sport?",
+        "opts": [
+          "Baseball",
+          "Lacrosse",
+          "Curling"
+        ],
+        "ans": 1,
+        "a": "Lacrosse (hockey is the winter sport)."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 9,
+    "title": "Canada's Economy",
+    "topic": "Economy & Modern Canada",
+    "read_min": 3,
+    "summary": "Canada has always been a trading nation with one of the world's largest economies. Its workforce divides into three sectors: service industries, manufacturing, and natural resources.",
+    "trap": "Many test-takers wrongly pick 'natural resources' as the biggest job sector—over 75% of working Canadians actually work in service industries.",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-economy.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "A Trading Nation & U.S. Ties",
+        "body": "Commerce and international trade sustain Canada's high standard of living. Canada signed free trade with the United States in 1988, and the U.S. remains Canada's largest trading partner—over three-quarters of Canadian exports go south of the border. The Peace Arch at Blaine, Washington / British Columbia celebrates this peaceful partnership."
+      },
+      {
+        "heading": "The Three Economic Sectors",
+        "body": "Canada's modern economy spans three main types of industries:",
+        "bullets": [
+          "Service industries (largest sector—over 75% of Canadians): Health care, education, finance, government, retail, tourism, transportation, and communications.",
+          "Manufacturing industries: Making products to sell domestically and abroad—vehicles, paper, high-tech equipment, aerospace, food, and clothing.",
+          "Natural resources industries: Forestry, fishing, agriculture, mining, and energy—historically the foundation of Canada's exports and still vital across regions."
+        ]
+      },
+      {
+        "heading": "Global Standing",
+        "body": "Canada ranks among the world's ten largest economies and belongs to the G7 group of leading industrialized democracies (note: the 2012 edition of Discover Canada still prints 'G8'). Major centres include Toronto (financial hub), Montreal (aeronautics & pharmaceuticals), and Vancouver (Canada's busiest Pacific port)."
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "Largest Sector",
+        "value": "Service industries (>75% of working Canadians)."
+      },
+      {
+        "label": "Top Trading Partner",
+        "value": "The United States (free trade since 1988)."
+      },
+      {
+        "label": "Peace Arch",
+        "value": "Stands at the BC / Washington border (Blaine, WA)."
+      },
+      {
+        "label": "Resource Pillars",
+        "value": "Energy, mining, forestry, agriculture, and fisheries."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "choice",
+        "q": "Which country is Canada's largest trading partner?",
+        "opts": [
+          "United Kingdom",
+          "United States",
+          "China"
+        ],
+        "ans": 1,
+        "a": "The United States (free trade since 1988)."
+      },
+      {
+        "type": "choice",
+        "q": "Which sector employs over 75% of Canadians?",
+        "opts": [
+          "Natural resources",
+          "Manufacturing",
+          "Service industries"
+        ],
+        "ans": 2,
+        "a": "Service industries."
+      },
+      {
+        "type": "choice",
+        "q": "Which city is Canada's busiest Pacific port?",
+        "opts": [
+          "Victoria",
+          "Vancouver",
+          "Halifax"
+        ],
+        "ans": 1,
+        "a": "Vancouver."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  },
+  {
+    "num": 10,
+    "title": "Canada's Regions",
+    "topic": "Geography & Regional",
+    "read_min": 5,
+    "summary": "Canada is the second-largest country on Earth by land area (~10 million sq. km), organized into five distinct geographic regions spanning 10 provinces and 3 territories, with Ottawa as the national capital.",
+    "trap": "Do not confuse largest city with capital city: Vancouver/Victoria (BC), Calgary/Edmonton (AB), Saskatoon/Regina (SK), Montreal/Quebec City (QC), Saint John/Fredericton (NB).",
+    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-regions.html",
+    "preq_json": [],
+    "sections_json": [
+      {
+        "heading": "1. Atlantic Provinces",
+        "body": "Cool winters, humid summers, and deep ties to fishing, shipbuilding, and maritime trade.",
+        "bullets": [
+          "Newfoundland and Labrador (St. John's): Oldest British colony in North America; fishing, offshore oil/gas, and hydro.",
+          "Prince Edward Island (Charlottetown): Smallest province; famous for red soil, agriculture (potatoes), and Confederation birthplace (1864 conference).",
+          "Nova Scotia (Halifax): Most populous Atlantic province; Bay of Fundy has the world's highest tides; Halifax is Canada's largest east coast port and naval base.",
+          "New Brunswick (Fredericton): Only officially bilingual province (~1/3 French); Saint John is largest city/port; Moncton is main Acadian centre."
+        ]
+      },
+      {
+        "heading": "2. Central Canada (Industrial Heartland)",
+        "body": "Home to more than half of Canada's population. Together, Ontario and Quebec produce over three-quarters of all Canadian manufactured goods.",
+        "bullets": [
+          "Quebec (Quebec City): Nearly 8 million people (>75% French-speaking); Canada's largest hydro-electricity and pulp/paper producer; Montreal is Canada's 2nd-largest city.",
+          "Ontario (Toronto): Over 12 million people (>1/3 of Canadians); Toronto is Canada's largest city and financial capital; home to the Great Lakes and Niagara wine region."
+        ]
+      },
+      {
+        "heading": "3. Prairie Provinces",
+        "body": "Known for fertile farmland, vast energy reserves, dry sunny climates, and the Canadian Rockies along Alberta's western edge.",
+        "bullets": [
+          "Manitoba (Winnipeg): Agriculture, mining, and hydro; Exchange District and large Francophone community in St. Boniface.",
+          "Saskatchewan (Regina): Known as the 'breadbasket of Canada' for wheat/grains; world's largest producer of uranium and potash; home to RCMP Training Academy (Regina).",
+          "Alberta (Edmonton): Largest producer of oil and gas; Calgary is famous for the Stampede; home to Banff National Park and the Rocky Mountains."
+        ]
+      },
+      {
+        "heading": "4. West Coast & 5. Northern Territories",
+        "body": "Pacific trade drives British Columbia, while vast tundra, mining, and Indigenous cultures define Canada's North ('Land of the Midnight Sun'—up to 24 hours of summer daylight).",
+        "bullets": [
+          "British Columbia (Victoria): Port of Vancouver is Canada's gateway to Asia-Pacific; forestry, mining, fishing, tourism, and Okanagan fruit/wine.",
+          "Yukon (Whitehorse): Famous for the 1890s Klondike Gold Rush and Mount Logan (Canada's highest peak).",
+          "Northwest Territories (Yellowknife): Called the 'Diamond Capital of North America'; Mackenzie River is Canada's longest river system.",
+          "Nunavut (Iqaluit): Created April 1, 1999; ~85% Inuit population; Inuktitut is an official language."
+        ]
+      }
+    ],
+    "facts_json": [
+      {
+        "label": "National Capital",
+        "value": "Ottawa, Ontario (on the Ottawa River)."
+      },
+      {
+        "label": "World Size Rank",
+        "value": "2nd largest country by land area (after Russia)."
+      },
+      {
+        "label": "5 Regions",
+        "value": "Atlantic, Central, Prairie, West Coast, Northern Territories."
+      },
+      {
+        "label": "Highest Peak",
+        "value": "Mount Logan (Yukon), named after Sir William Logan."
+      }
+    ],
+    "quick_checks_json": [
+      {
+        "type": "choice",
+        "q": "Which bay has the world's highest tides?",
+        "opts": [
+          "Hudson Bay",
+          "Bay of Fundy",
+          "Georgian Bay"
+        ],
+        "ans": 1,
+        "a": "The Bay of Fundy (Nova Scotia / New Brunswick)."
+      },
+      {
+        "type": "blank",
+        "q": "Together, ON and QC produce over ____% of Canada's manufactured goods.",
+        "accept": [
+          "75",
+          "three-quarters",
+          "three quarters"
+        ],
+        "ph": "%",
+        "a": "Over three-quarters (>75%)."
+      },
+      {
+        "type": "choice",
+        "q": "Which province hosts the RCMP Training Academy?",
+        "opts": [
+          "Alberta",
+          "Manitoba",
+          "Saskatchewan (Regina)"
+        ],
+        "ans": 2,
+        "a": "Saskatchewan (Regina)."
+      },
+      {
+        "type": "choice",
+        "q": "Which territory is called the 'Diamond Capital of North America'?",
+        "opts": [
+          "Yukon",
+          "Northwest Territories (Yellowknife)",
+          "Nunavut"
+        ],
+        "ans": 1,
+        "a": "Northwest Territories (Yellowknife)."
+      }
+    ],
+    "sort_task_json": null,
+    "version": 1,
+    "is_active": true
+  }
+]
