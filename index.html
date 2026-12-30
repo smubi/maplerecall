@@ -1680,6 +1680,21 @@
       line-height: 1.5;
       color: var(--muted);
     }
+    .landing-trust { font-size: 0.84rem; color: var(--muted); margin: -0.9rem auto 1.5rem; max-width: 640px; }
+    .landing-block-title { font-size: 1.35rem; margin: 0 0 0.4rem; color: var(--text); }
+    .landing-block-lede { font-size: 0.95rem; line-height: 1.55; color: var(--muted); margin: 0 0 1rem; max-width: 720px; }
+    .landing-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1.4rem; }
+    @media (max-width: 760px) { .landing-compare { grid-template-columns: 1fr; } }
+    .landing-compare-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem 1.3rem; }
+    .landing-compare-card.win { border: 2px solid var(--pine, #1e5c3a); }
+    .landing-compare-card h3 { margin: 0 0 0.6rem; font-size: 1rem; color: var(--text); }
+    .landing-compare-card.win h3 { color: var(--pine, #1e5c3a); }
+    .landing-compare-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.88rem; color: var(--muted); }
+    .landing-compare-list li { display: flex; gap: 0.5rem; align-items: flex-start; line-height: 1.45; }
+    .landing-compare-card.win .landing-compare-list li { color: var(--text); font-weight: 600; }
+    .landing-chk-mark { flex: 0 0 auto; font-weight: 800; }
+    .landing-chk-mark.no { color: var(--muted); }
+    .landing-chk-mark.yes { color: var(--pine, #1e5c3a); }
     .landing-ch-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -2866,14 +2881,15 @@
     <!-- LANDING PAGE -->
     <section id="view-landing" class="view active">
       <div class="landing-hero">
-        <div class="landing-badge">&#127809; Free &middot; Offline-Ready &middot; Discover Canada</div>
-        <h1>Pass the Canadian Citizenship Test with confidence.</h1>
-        <p class="landing-sub">A calm, science-backed study companion that turns all 10 chapters of <strong>Discover Canada</strong> into bite-sized sessions, interactive quick checks, and realistic mock exams.</p>
+        <div class="landing-badge">Research-based &middot; Free &middot; No ads &middot; No account</div>
+        <h1>Study the way memory actually works.</h1>
+        <p class="landing-sub">Free apps are everywhere. MapleRecall is the citizenship prep app built on peer-reviewed learning research. Spaced review, pretesting, mixed-topic practice, and confidence tracking move the facts into long-term memory.</p>
         <div class="landing-ctas">
           <button type="button" class="btn btn-primary landing-cta-main" id="landingStartBtn">Start Learning Free &#8594;</button>
           <button type="button" class="btn landing-cta-main" id="landingPretestBtn" style="font-weight:600 !important;">Try 5-Q Diagnostic</button>
           <button type="button" class="btn landing-cta-main" id="landingGuideBtn" style="font-weight:600 !important;">Browse Study Guide</button>
         </div>
+        <div class="landing-trust">11 learning methods from real studies &middot; 306 <em>Discover Canada</em> questions &middot; Free forever</div>
         <div class="landing-pace-wrap">
           <div class="landing-pace-lbl">Set your pace for IRCC&rsquo;s 30-day test window (optional):</div>
           <div class="pace-presets" style="justify-content:center;" id="landingPacePresets">
@@ -2884,40 +2900,87 @@
         </div>
         <div class="landing-stats">
           <div>
+            <div class="landing-stat-num">11</div>
+            <div class="landing-stat-lbl">Learning methods from real studies</div>
+          </div>
+          <div>
             <div class="landing-stat-num">306</div>
-            <div class="landing-stat-lbl">Verified Questions</div>
+            <div class="landing-stat-lbl">Practice questions</div>
           </div>
           <div>
             <div class="landing-stat-num">10</div>
-            <div class="landing-stat-lbl">Interactive Chapters</div>
+            <div class="landing-stat-lbl">Interactive chapters</div>
           </div>
           <div>
-            <div class="landing-stat-num">38</div>
-            <div class="landing-stat-lbl">Interactive Quick Checks</div>
-          </div>
-          <div>
-            <div class="landing-stat-num">13</div>
-            <div class="landing-stat-lbl">Provinces &amp; Territories</div>
+            <div class="landing-stat-num">$0</div>
+            <div class="landing-stat-lbl">Free, no ads, no account</div>
           </div>
         </div>
       </div>
 
-      <div class="landing-grid-3">
-        <div class="landing-feat">
-          <div class="landing-feat-icon">1</div>
-          <h3>Learn actively</h3>
-          <p>Read scannable chapter summaries paired with inline SVG diagrams, audio read-aloud, and 5 kinds of quick checks—no passive walls of text.</p>
+      <div class="landing-why">
+        <h2 class="landing-block-title">Why it works</h2>
+        <p class="landing-block-lede">Most apps hand you questions and hope. MapleRecall uses study methods that learning science has tested: bring questions back at the right time, mix topics, test before you learn, and track what you really know.</p>
+        <div class="landing-grid-3">
+          <div class="landing-feat">
+            <div class="landing-feat-icon">1</div>
+            <h3>Brings questions back at the right time</h3>
+            <p>Spaced review schedules each question for your real test date.</p>
+          </div>
+          <div class="landing-feat">
+            <div class="landing-feat-icon">2</div>
+            <h3>Tests before it teaches</h3>
+            <p>A 5-question pretest and quick checks make you guess first, so answers stick.</p>
+          </div>
+          <div class="landing-feat">
+            <div class="landing-feat-icon">3</div>
+            <h3>Mixes topics on purpose</h3>
+            <p>Mixed-topic review builds real recall, even when it feels harder.</p>
+          </div>
+          <div class="landing-feat">
+            <div class="landing-feat-icon">4</div>
+            <h3>Tracks what you really know</h3>
+            <p>Confidence ratings catch lucky guesses and confident mistakes.</p>
+          </div>
+          <div class="landing-feat">
+            <div class="landing-feat-icon">5</div>
+            <h3>Explains every answer</h3>
+            <p>Wrong picks are flagged and sent back to review until you own them.</p>
+          </div>
+          <div class="landing-feat">
+            <div class="landing-feat-icon">6</div>
+            <h3>Shows the science inside the app</h3>
+            <p>Every method cites a published study, with the link, on a Research page.</p>
+          </div>
         </div>
-        <div class="landing-feat">
-          <div class="landing-feat-icon">2</div>
-          <h3>Remember longer</h3>
-          <p>Spaced repetition brings back tricky facts right before you forget them, while confidence ratings catch lucky guesses and blind spots.</p>
+      </div>
+
+      <div class="landing-compare" aria-label="How MapleRecall compares">
+        <div class="landing-compare-card">
+          <h3>Typical question-bank app</h3>
+          <ul class="landing-compare-list">
+            <li><span class="landing-chk-mark no">&#10005;</span><span>Static list of questions</span></li>
+            <li><span class="landing-chk-mark no">&#10005;</span><span>Same order every time</span></li>
+            <li><span class="landing-chk-mark no">&#10005;</span><span>Cramming friendly</span></li>
+            <li><span class="landing-chk-mark no">&#10005;</span><span>No research behind it</span></li>
+            <li><span class="landing-chk-mark no">&#10005;</span><span>Ads or paid upgrades</span></li>
+          </ul>
         </div>
-        <div class="landing-feat">
-          <div class="landing-feat-icon">3</div>
-          <h3>Practice for test day</h3>
-          <p>Take realistic 20-question, 45-minute mock exams tailored to your province or territory—with 15/20 pass scoring and instant explanations.</p>
+        <div class="landing-compare-card win">
+          <h3>MapleRecall</h3>
+          <ul class="landing-compare-list">
+            <li><span class="landing-chk-mark yes">&#10003;</span><span>Review scheduled for your test date</span></li>
+            <li><span class="landing-chk-mark yes">&#10003;</span><span>Mixed-topic sessions by default</span></li>
+            <li><span class="landing-chk-mark yes">&#10003;</span><span>Confidence tracking and weak-spot review</span></li>
+            <li><span class="landing-chk-mark yes">&#10003;</span><span>Every method cites published research</span></li>
+            <li><span class="landing-chk-mark yes">&#10003;</span><span>Free, no ads, no account</span></li>
+          </ul>
         </div>
+      </div>
+
+      <div class="landing-ch-card">
+        <div style="font-weight:800;font-size:1rem;">Learning science, built in</div>
+        <div class="muted" style="font-size:0.9rem;margin-top:0.35rem;line-height:1.55;">Spaced review, pretesting, interleaved practice, confidence tracking, and self-explanation. Eleven study methods drawn from published research, packed into a calm app with 306 <em>Discover Canada</em> questions, chapter mastery tests, and real mock exams.</div>
       </div>
 
       <div class="landing-ch-card">
@@ -2927,9 +2990,9 @@
       </div>
 
       <div class="landing-bottom-cta">
-        <h2>Ready for your first 5-minute session?</h2>
-        <p>No account required. Your progress saves automatically on your device so you can study anywhere, even offline.</p>
-        <button type="button" class="btn btn-primary landing-cta-main" id="landingBottomStartBtn">Enter MapleRecall &#8594;</button>
+        <h2>Study smarter. Start free.</h2>
+        <p>No card. No sign-up. No ads. Your progress saves automatically on your device so you can study anywhere, even offline.</p>
+        <button type="button" class="btn btn-primary landing-cta-main" id="landingBottomStartBtn">Start Learning Free &#8594;</button>
       </div>
 
       <footer class="landing-footer" aria-label="About, contact, privacy and legal">
