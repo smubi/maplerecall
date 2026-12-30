@@ -589,6 +589,63 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Light achievement badges */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    .badge-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .badge-medal {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .badge-item.earned .badge-medal {
+      background: var(--success-soft);
+      border: 1.5px solid var(--success);
+      color: var(--success);
+    }
+    .badge-item.earned:nth-child(3n+2) .badge-medal {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .badge-item.earned:nth-child(3n) .badge-medal {
+      background: var(--info-soft);
+      border-color: var(--info);
+      color: var(--info);
+    }
+    .badge-item.locked {
+      opacity: 0.55;
+      background: transparent;
+      border-style: dashed;
+    }
+    .badge-item.locked .badge-medal {
+      border: 1.5px dashed var(--border-strong);
+      color: var(--muted);
+    }
+    .badge-name { font-weight: 700; font-size: 0.85rem; line-height: 1.25; }
+    .badge-item.locked .badge-name { color: var(--muted); }
+    .badge-hint { font-size: 0.75rem; color: var(--muted); line-height: 1.3; margin-top: 0.15rem; }
+
     .section-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.75rem; }
     .muted { color: var(--muted); }
     .mt-1 { margin-top: 0.65rem; }
@@ -2968,6 +3025,13 @@
       </div>
 
       <div class="grid-4" id="statsGrid"></div>
+      <div class="card" id="badgesCard" style="margin-bottom:1.1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+          <h2 class="section-title" style="margin:0;">Badges</h2>
+          <span class="muted" id="badgesCount" style="font-size:0.82rem;">0 of 10 earned</span>
+        </div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
       <div class="card" id="masteryMapCard" style="margin-bottom:1.1rem;"><div id="masteryMapBody"></div></div>
       <div class="card smart-banner" id="smartLoopBanner" style="display:none;"></div>
       <div class="card process-card" id="processGoalCard">
@@ -3937,6 +4001,9 @@
         lastStudyDate: null,
         lastExam: null,     // { score, total, passed, date }
         examDate: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
+        examDateSet: false,
+        masteryPassed: {},
+        badges: {},
         desiredRetention: 0.90,
         pretestDone: false,
         cueVariation: true,
@@ -3979,6 +4046,7 @@
       }
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (typeof checkBadges === "function") checkBadges(false);
       }
       function structuredCloneSafe(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -4438,6 +4506,79 @@
       }
 
       /* ---------------------------------------------------------------
+         Light Achievement Badges (recomputed from saved state)
+      --------------------------------------------------------------- */
+      function getPassedMasteryChapters() {
+        const passed = {};
+        const chapters = (typeof STUDY_CHAPTERS !== "undefined" && Array.isArray(STUDY_CHAPTERS)) ? STUDY_CHAPTERS : [];
+        chapters.forEach((ch) => {
+          const recorded = state.masteryPassed && state.masteryPassed[ch.num];
+          const masteredTier = typeof getChapterMastery === "function" && getChapterMastery(ch).tier === "mast";
+          if (recorded || masteredTier) passed[ch.num] = true;
+        });
+        return passed;
+      }
+
+      function computeBadges() {
+        const cards = state.cards || {};
+        const anySeen = Object.values(cards).some((c) => c && c.seen > 0);
+        const passedCount = Object.keys(getPassedMasteryChapters()).length;
+        const totalChapters = (typeof STUDY_CHAPTERS !== "undefined" && STUDY_CHAPTERS.length) ? STUDY_CHAPTERS.length : 10;
+        const totalQuestions = QUESTIONS.length;
+        const masteredAll = totalQuestions > 0 && QUESTIONS.every((q) => isMastered(q.id));
+        const testDateSet = state.examDateSet === true || state.studyPreset === "custom" || (state.studyPreset && state.studyPreset !== "invite");
+        const defs = [
+          { id: "first-question", glyph: "1", name: "First Question", how: "Answer your first question.", earned: (state.totalAnswered || 0) >= 1 || anySeen },
+          { id: "first-mastery", glyph: "\u2713", name: "First Mastery Test", how: "Pass a chapter mastery test.", earned: passedCount >= 1 },
+          { id: "first-mock", glyph: "\u2605", name: "First Mock Passed", how: "Pass a mock exam with 15/20 or more.", earned: !!(state.lastExam && state.lastExam.passed) || (state.examPassStreak || 0) >= 1 || state.proctoredPassed === true },
+          { id: "mock-streak-3", glyph: "3", name: "Three in a Row", how: "Pass 3 mock exams in a row.", earned: (state.examPassStreak || 0) >= 3 },
+          { id: "streak-7", glyph: "7", name: "7-Day Streak", how: "Study 7 days in a row.", earned: (state.streak || 0) >= 7 },
+          { id: "streak-30", glyph: "30", name: "30-Day Streak", how: "Study 30 days in a row.", earned: (state.streak || 0) >= 30 },
+          { id: "mastery-5", glyph: "5", name: "Five Chapters Passed", how: "Pass 5 chapter mastery tests.", earned: passedCount >= 5 },
+          { id: "mastery-all", glyph: "10", name: "All Chapters Passed", how: "Pass all 10 chapter mastery tests.", earned: passedCount >= totalChapters },
+          { id: "all-mastered", glyph: "306", name: "All Questions Mastered", how: "Master all 306 questions.", earned: masteredAll },
+          { id: "test-date", glyph: "\u25CE", name: "Test Date Set", how: "Set your IRCC test date.", earned: !!testDateSet }
+        ];
+        return defs.map((b) => Object.assign({}, b, { earned: !!b.earned || !!(state.badges && state.badges[b.id]) }));
+      }
+
+      function checkBadges(silent) {
+        if (!state || typeof state !== "object") return;
+        if (!state.badges || typeof state.badges !== "object") state.badges = {};
+        const list = computeBadges();
+        const newly = [];
+        list.forEach((b) => {
+          if (b.earned && !state.badges[b.id]) {
+            state.badges[b.id] = new Date().toISOString().slice(0, 10);
+            newly.push(b);
+          }
+        });
+        if (newly.length === 0) return;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (!silent && document.getElementById("toast")) {
+          showToast("Badge earned: " + newly.map((b) => b.name).join(", "));
+        }
+      }
+
+      function renderBadges() {
+        const grid = document.getElementById("badgesGrid");
+        const countEl = document.getElementById("badgesCount");
+        if (!grid) return;
+        const list = computeBadges();
+        const earnedCount = list.filter((b) => b.earned).length;
+        if (countEl) countEl.textContent = earnedCount + " of " + list.length + " earned";
+        grid.innerHTML = list.map((b) =>
+          '<div class="badge-item ' + (b.earned ? "earned" : "locked") + '" title="' + (b.earned ? "Earned" : b.how) + '">' +
+            '<span class="badge-medal" aria-hidden="true">' + b.glyph + '</span>' +
+            '<div>' +
+              '<div class="badge-name">' + b.name + '</div>' +
+              '<div class="badge-hint">' + (b.earned ? "Earned" : b.how) + '</div>' +
+            '</div>' +
+          '</div>'
+        ).join("");
+      }
+
+      /* ---------------------------------------------------------------
          Utilities
       --------------------------------------------------------------- */
       function shuffle(arr) {
@@ -4669,6 +4810,7 @@
         renderProcessGoal();
         renderIfThen();
         renderMasteryGrid();
+        renderBadges();
         if (typeof syncPacePresetUI === 'function') syncPacePresetUI();
         if (typeof renderReadinessStrips === 'function') renderReadinessStrips();
         if (typeof updateStarFilterLabels === 'function') updateStarFilterLabels();
@@ -4685,6 +4827,8 @@
       let reviewOptionOrder = [];
       let reviewOptionKey = null;
       let reviewOutcomeTag = "";
+      let reviewMasteryChapter = null;
+      let reviewMasteryFirst = { total: 0, correct: 0, ids: {} };
 
       function getFilteredPool(filter) {
         if (filter === "ALL" || filter === "LOW_R") return QUESTIONS;
@@ -4835,6 +4979,26 @@
         reviewSelected = null;
         reviewOptionKey = null;
         reviewOutcomeTag = "";
+        if (filter && filter.startsWith("MASTERY_CH:")) {
+          reviewMasteryChapter = Number(filter.split(":")[1]) || null;
+        } else {
+          reviewMasteryChapter = null;
+        }
+        reviewMasteryFirst = { total: 0, correct: 0, ids: {} };
+      }
+
+      function finalizeMasterySessionIfDone() {
+        if (!reviewMasteryChapter || reviewQueue.length > 0) return;
+        if (!reviewMasteryFirst || reviewMasteryFirst.total === 0) return;
+        const need = Math.ceil(reviewMasteryFirst.total * 0.8);
+        if (reviewMasteryFirst.correct >= need) {
+          if (!state.masteryPassed || typeof state.masteryPassed !== "object") state.masteryPassed = {};
+          if (!state.masteryPassed[reviewMasteryChapter]) {
+            state.masteryPassed[reviewMasteryChapter] = new Date().toISOString().slice(0, 10);
+            saveState();
+          }
+        }
+        reviewMasteryChapter = null;
       }
 
       function renderReviewCard() {
@@ -5033,6 +5197,11 @@
             state.totalAnswered += 1;
             reviewOutcomeTag = "";
             const isHit = (reviewSelected === q.answer);
+            if (reviewMasteryChapter && !reviewMasteryFirst.ids[q.id]) {
+              reviewMasteryFirst.ids[q.id] = true;
+              reviewMasteryFirst.total += 1;
+              if (isHit) reviewMasteryFirst.correct += 1;
+            }
             // R2AFS Confidence Calibration tracking
             if (reviewConfidence === "Certain" || reviewConfidence === "Guess") {
               state.calRated = (state.calRated || 0) + 1;
@@ -5083,6 +5252,7 @@
                 reviewOutcomeTag = "";
                 reviewConfidence = "Somewhat Sure";
                 showToast("Auto-Next · Scheduled in " + label);
+                finalizeMasterySessionIfDone();
                 renderReviewCard();
               }, 1150);
             }
@@ -5109,6 +5279,7 @@
             reviewOutcomeTag = "";
             reviewConfidence = "Somewhat Sure";
             showToast("Scheduled in " + label);
+            finalizeMasterySessionIfDone();
             renderReviewCard();
           });
         });
@@ -5971,6 +6142,7 @@
       document.getElementById("examDateInput").addEventListener("change", (e) => {
         if (e.target.value) {
           state.examDate = e.target.value;
+          state.examDateSet = true;
           state.studyPreset = "custom";
           saveState();
           syncPacePresetUI();
@@ -6022,6 +6194,7 @@
         const p = STUDY_PRESETS[key];
         if (!p) return;
         state.studyPreset = key;
+        state.examDateSet = true;
         state.examDate = new Date(Date.now() + p.days * 86400000).toISOString().slice(0, 10);
         state.dailyGoal = p.dailyGoal;
         saveState();
@@ -8225,6 +8398,7 @@
       buildReviewQueue();
       buildFlashQueue();
       renderPomo();
+      checkBadges(true);
       renderDashboard();
       renderCurveSvg();
 
