@@ -1,5 +1,8 @@
 // MapleRecall Service Worker — Offline-first cache for single-file static hosting
-const CACHE_NAME = "maplerecall-v3";
+// RELEASE RULE: bump CACHE_NAME on every release (v4, v5, ...). The activate
+// handler deletes every older cache, so the bump is what frees returning
+// users from a stale page after questions or code change.
+const CACHE_NAME = "maplerecall-v4";
 const PRECACHE_URLS = [
   "./",
   "./canadian_citizenship_prep.html",
@@ -39,7 +42,15 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return res;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(() => {
+        // Offline fallback is for page loads only. Returning the app HTML
+        // for a failed asset (manifest.json, icons, ...) corrupts it —
+        // non-navigation requests get a real network error instead.
+        if (event.request.mode === "navigate") {
+          return caches.match("./index.html");
+        }
+        return Response.error();
+      });
     })
   );
 });

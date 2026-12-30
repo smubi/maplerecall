@@ -15,6 +15,8 @@ Free, offline-ready **Canadian Citizenship Test** prep app built strictly around
 - **Dedicated Pages:** Landing, Home, Progress (KPIs), Review, Exam, Cards, Guide, Tools (**1,095-Day Physical Presence Calculator** & IRCC Test-Day Hub), and Research
 - **Installable PWA:** Includes `manifest.json` and offline-first `sw.js`
 
+**Release rule:** bump `CACHE_NAME` in `sw.js` on every release (maplerecall-v4, v5, ...) — that bump is what frees returning users from a stale cached page.
+
 **Single source of truth:** `index.html` is the whole app. `canadian_citizenship_prep.html` is only a redirect to it (kept so old links and installs keep working) — never edit it as a copy.
 
 ## Quick Start (Local)
