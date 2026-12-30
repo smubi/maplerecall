@@ -84,6 +84,7 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
+    small { font-size: 0.82rem; }
 
     /* Header */
     .topbar {
@@ -470,7 +471,7 @@
       align-items: center;
       gap: 0.1rem;
     }
-    .sm2-btn span { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    .sm2-btn span { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
     .sm2-btn.again:hover { border-color: var(--accent); background: var(--accent-soft); }
     .sm2-btn.hard:hover { border-color: var(--warning); background: var(--warning-soft); }
     .sm2-btn.good:hover { border-color: var(--success); background: var(--success-soft); }
@@ -644,7 +645,7 @@
     }
     .badge-name { font-weight: 700; font-size: 0.85rem; line-height: 1.25; }
     .badge-item.locked .badge-name { color: var(--muted); }
-    .badge-hint { font-size: 0.75rem; color: var(--muted); line-height: 1.3; margin-top: 0.15rem; }
+    .badge-hint { font-size: 0.82rem; color: var(--muted); line-height: 1.3; margin-top: 0.15rem; }
 
     .section-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.75rem; }
     .muted { color: var(--muted); }
@@ -733,7 +734,7 @@
       border: 1px solid var(--border);
     }
     .visual-anchor-label {
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -851,7 +852,7 @@
     }
     .ifthen-field label {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -939,7 +940,7 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -1023,7 +1024,7 @@
       width: 22px;
       height: 22px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: var(--surface-alt);
       color: var(--muted);
@@ -1110,19 +1111,43 @@
       font-size: 0.84rem;
       color: var(--muted);
     }
+    .guide-section .guide-section-heading {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
     .guide-section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0.15rem 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
       cursor: pointer;
+      border-radius: 6px;
       user-select: none;
     }
-    .guide-section-head h3 { margin: 0; }
+    .guide-section-head:hover .guide-chev { color: var(--accent); }
+    .guide-section-head:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
     .guide-chev {
+      display: inline-block;
       font-size: 0.8rem;
       color: var(--muted);
       font-weight: 700;
+      transition: transform 0.15s ease;
+    }
+    .guide-section-head[aria-expanded="false"] .guide-chev { transform: rotate(-90deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .guide-chev { transition: none; }
     }
     .guide-section-body { margin-top: 0.5rem; }
     .guide-section.collapsed .guide-section-body { display: none; }
@@ -1246,7 +1271,7 @@
     .guide-sec-check summary::-webkit-details-marker { display: none; }
     .guide-sec-check-badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1496,7 +1521,7 @@
     }
     .up-next-pill {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -1527,7 +1552,7 @@
     @media (max-width: 680px) {
       body:not(.on-landing) .mobile-tab-bar {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(6, 1fr);
         position: fixed;
         bottom: 0;
         left: 0;
@@ -1554,14 +1579,68 @@
         border: 0;
         padding: 0.35rem 0.2rem;
         color: var(--muted);
-        font-size: 0.75rem;
+        font-size: 0.82rem;
         font-weight: 700;
         cursor: pointer;
         border-radius: 10px;
       }
-      .mobile-tab-btn.active {
+      .mobile-tab-btn.active,
+      .mobile-more-btn[aria-expanded="true"] {
         color: var(--accent);
         background: rgba(200, 30, 30, 0.08);
+      }
+      .mobile-more-menu {
+        position: absolute;
+        left: 0.6rem;
+        right: 0.6rem;
+        bottom: calc(100% + 0.5rem);
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        padding: 0.4rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+      }
+      .mobile-more-menu[hidden] {
+        display: none;
+      }
+      .mobile-more-item {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-radius: 10px;
+        padding: 0.6rem 0.65rem;
+        color: var(--text);
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.25;
+        cursor: pointer;
+      }
+      .mobile-more-item strong {
+        display: block;
+        font-weight: 700;
+      }
+      .mobile-more-item small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 500;
+      }
+      .mobile-more-item.active {
+        background: rgba(200, 30, 30, 0.08);
+        color: var(--accent);
+      }
+      .mobile-more-ico {
+        flex: none;
+        width: 1.5rem;
+        text-align: center;
+        font-size: 1.1rem;
       }
     }
 
@@ -1763,7 +1842,7 @@
       flex-wrap: wrap;
     }
     .home-eyebrow {
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -1924,7 +2003,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
     }
@@ -1935,7 +2014,7 @@
       color: var(--text);
     }
     .mastery-tile-meta {
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
     .mastery-bars {
@@ -1974,7 +2053,7 @@
     }
     .mastery-act-btn {
       flex: 1;
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       font-weight: 700;
       padding: 0.28rem 0.35rem;
       border-radius: 6px;
@@ -2207,7 +2286,7 @@
         border-color:var(--accent); background:var(--accent); color:#fff;
         box-shadow:0 2px 8px rgba(200,30,30,0.22);
       }
-      .pace-pill small { opacity:0.82; font-weight:500; font-size:0.75rem; }
+      .pace-pill small { opacity:0.82; font-weight:500; font-size:0.82rem; }
       .landing-pace-wrap {
         margin:1rem auto 0; max-width:680px; text-align:center;
         padding:0.7rem 0.9rem; border-radius:14px;
@@ -2225,7 +2304,7 @@
       .device-check-title { font-weight:800; font-size:0.93rem; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
       .device-badge {
         display:inline-flex; align-items:center; padding:0.18rem 0.55rem;
-        border-radius:999px; font-size:0.75rem; font-weight:700;
+        border-radius:999px; font-size:0.82rem; font-weight:700;
       }
       .device-badge.ok { background:rgba(22,163,74,0.14); color:#15803d; border:1px solid rgba(22,163,74,0.3); }
       .device-badge.warn { background:rgba(217,119,6,0.15); color:#b45309; border:1px solid rgba(217,119,6,0.35); }
@@ -2335,7 +2414,7 @@
       border: 1px solid var(--border-strong);
       color: var(--pine);
       letter-spacing: 0.09em;
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       padding: 0.28rem 0.65rem;
     }
     [data-theme="dark"] .landing-badge { color: var(--pine); }
@@ -2452,7 +2531,7 @@
       margin-bottom: 1rem;
     }
     .landing-footer h3 {
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text);
@@ -2477,7 +2556,7 @@
     }
     .home-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       letter-spacing: 0.08em;
       color: var(--pine);
     }
@@ -2657,7 +2736,7 @@
       align-items: center;
       padding: 0.22rem 0.45rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #fff;
       background: rgba(25,28,34,0.92);
@@ -2666,7 +2745,7 @@
       border: none;
       background: none;
       color: #fca5a5;
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       padding: 0;
@@ -2686,7 +2765,7 @@
     .rehearsal-seal.failed { border-color: var(--accent); }
     .seal-stamp {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -2826,6 +2905,14 @@
       font-weight: 700;
       margin-bottom: 0.3rem;
     }
+    .calc-field label .calc-hint {
+      display: block;
+      margin-top: 0.12rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
     .calc-field input {
       width: 100%;
       padding: 0.55rem 0.7rem;
@@ -2835,6 +2922,53 @@
       color: var(--text);
       font-family: var(--font-mono);
       font-size: 0.95rem;
+    }
+    .calc-field input[type="date"] {
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-height: 42px;
+    }
+    .calc-stays-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.05rem;
+    }
+    .calc-stays {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.6rem;
+    }
+    .calc-stay-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 0.6rem;
+      align-items: end;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .calc-stay-row .calc-field label {
+      margin-bottom: 0.2rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .calc-stay-remove {
+      min-height: 42px;
+    }
+    @media (max-width: 480px) {
+      .calc-stay-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .calc-stay-remove {
+        grid-column: 1 / -1;
+        min-height: 36px;
+      }
     }
     .calc-result-box {
       margin-top: 1rem;
@@ -3501,21 +3635,26 @@
 
       <div class="card" style="margin-bottom:1.1rem;">
         <h2 class="section-title">1,095-Day Physical Presence Calculator</h2>
-        <p class="muted" style="font-size:0.86rem;">Estimate how close you are to IRCC&rsquo;s <strong>1,095 days in the last 5 years</strong> requirement. Days before becoming a permanent resident (as a temporary resident or protected person) count as <strong>0.5 day each</strong>, up to a maximum credit of <strong>365 days</strong>.</p>
+        <p class="muted" style="font-size:0.86rem;">Estimate how close you are to IRCC&rsquo;s <strong>1,095 days in the last 5 years</strong> requirement using dates. Days on or after your permanent resident (PR) date count as <strong>1 day each</strong>. Days before it count as <strong>0.5 day each</strong>, up to a maximum credit of <strong>365 days</strong>.</p>
         <div class="calc-grid">
           <div class="calc-field">
-            <label for="calcPrDays">Days physically in Canada as PR (last 5 yrs)</label>
-            <input type="number" id="calcPrDays" min="0" max="1827" value="730" />
+            <label for="calcApplyDate">Date you plan to apply <span class="calc-hint">Counts the 5 years before this date</span></label>
+            <input type="date" id="calcApplyDate" />
           </div>
           <div class="calc-field">
-            <label for="calcTempDays">Days in Canada as Temp Resident / Protected Person</label>
-            <input type="number" id="calcTempDays" min="0" max="1827" value="365" />
-          </div>
-          <div class="calc-field">
-            <label for="calcAbsentDays">Days spent outside Canada as PR (subtracted)</label>
-            <input type="number" id="calcAbsentDays" min="0" max="1827" value="20" />
+            <label for="calcPrDate">Date you became a permanent resident <span class="calc-hint">Leave empty if you are not a PR yet</span></label>
+            <input type="date" id="calcPrDate" />
           </div>
         </div>
+        <div class="calc-stays-head">
+          <div>
+            <strong style="font-size:0.92rem;">Time physically in Canada</strong>
+            <div class="muted" style="font-size:0.82rem;">Add each period you were in Canada. Dates outside the 5-year window are ignored.</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="calcAddStayBtn">+ Add stay</button>
+        </div>
+        <div class="calc-stays" id="calcStays"></div>
+        <p class="muted" style="font-size:0.78rem;margin:0.4rem 0 0;">Leave the end date empty if you are still in Canada. Overlapping stays are counted once.</p>
         <div class="calc-result-box" id="calcResultBox">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
             <strong id="calcHeadline" style="font-family:var(--font-serif);font-size:1.15rem;">Calculating...</strong>
@@ -3720,6 +3859,13 @@
   <button type="button" class="mobile-tab-btn" data-view="flashcards"><span>&#127183;</span><span>Cards</span></button>
   <button type="button" class="mobile-tab-btn" data-view="review"><span>&#9889;</span><span>Review</span></button>
   <button type="button" class="mobile-tab-btn" data-view="exam"><span>&#128221;</span><span>Exam</span></button>
+  <button type="button" class="mobile-tab-btn mobile-more-btn" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">&#8943;</span><span>More</span></button>
+  <div class="mobile-more-menu" id="mobileMoreMenu" aria-label="More pages" hidden>
+    <button type="button" class="mobile-more-item" data-view="progress"><span class="mobile-more-ico" aria-hidden="true">&#128200;</span><span><strong>Progress</strong><small>Stats, badges and backups</small></span></button>
+    <button type="button" class="mobile-more-item" data-view="coach"><span class="mobile-more-ico" aria-hidden="true">&#129309;</span><span><strong>Coach report</strong><small>Shareable readiness page</small></span></button>
+    <button type="button" class="mobile-more-item" data-view="tools"><span class="mobile-more-ico" aria-hidden="true">&#129518;</span><span><strong>Tools</strong><small>1,095-day calculator and test-day hub</small></span></button>
+    <button type="button" class="mobile-more-item" data-view="research"><span class="mobile-more-ico" aria-hidden="true">&#128300;</span><span><strong>Research</strong><small>Retention simulator</small></span></button>
+  </div>
 </nav>
 
   <!-- IRCC CHECKLIST MODAL -->
@@ -4109,6 +4255,19 @@
          State & Safe Persistence
       --------------------------------------------------------------- */
       const STORAGE_KEY = "maple_recall_v1";
+
+      // Local-date helpers: daily goal, streak and completed days follow the
+      // user's own calendar day, not UTC (which flips at 4-8 pm in Canada).
+      function localIsoDate(dateObj) {
+        const d = dateObj || new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function localDayOffset(days) {
+        const n = new Date();
+        return new Date(n.getFullYear(), n.getMonth(), n.getDate() + days);
+      }
+
       const DEFAULT_STATE = {
         cards: {},          // id -> { interval, ease, reps, dueAt, seen, correct }
         totalAnswered: 0,
@@ -4124,7 +4283,7 @@
         pretestDone: false,
         cueVariation: true,
         zeroClutter: true,
-        dailyDate: new Date().toISOString().slice(0, 10),
+        dailyDate: localIsoDate(),
         dailyCards: 0,
         dailyPomodoros: 0,
         dailyGoal: 10,
@@ -4409,8 +4568,8 @@
                 '<line x1="28" y1="28" x2="552" y2="28" stroke="var(--border)" stroke-width="2.5"/>' +
                 pts.map((p) =>
                   '<circle cx="' + p.x + '" cy="28" r="4.5" fill="var(--accent)"/>' +
-                  '<text x="' + p.x + '" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">' + p.y + '</text>' +
-                  '<text x="' + p.x + '" y="48" text-anchor="middle" font-size="9.5" fill="var(--muted)">' + p.l + '</text>'
+                  '<text x="' + p.x + '" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">' + p.y + '</text>' +
+                  '<text x="' + p.x + '" y="48" text-anchor="middle" font-size="13" fill="var(--muted)">' + p.l + '</text>'
                 ).join("") +
               '</svg>' +
             '</div>'
@@ -4422,14 +4581,14 @@
               '<div class="visual-anchor-label">Three Branches of Government</div>' +
               '<svg viewBox="0 0 540 66" role="img" aria-label="Executive, Legislative, and Judicial branches">' +
                 '<rect x="10" y="8" width="160" height="50" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>' +
-                '<text x="90" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Executive</text>' +
-                '<text x="90" y="45" text-anchor="middle" font-size="9.5" fill="var(--muted)">PM, Cabinet &amp; Crown</text>' +
+                '<text x="90" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Executive</text>' +
+                '<text x="90" y="50" text-anchor="middle" font-size="13" fill="var(--muted)">PM, Cabinet &amp; Crown</text>' +
                 '<rect x="190" y="8" width="160" height="50" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>' +
-                '<text x="270" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Legislative</text>' +
-                '<text x="270" y="45" text-anchor="middle" font-size="9.5" fill="var(--muted)">Commons (MPs) &amp; Senate</text>' +
+                '<text x="270" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Legislative</text>' +
+                '<text x="270" y="50" text-anchor="middle" font-size="13" fill="var(--muted)">Commons (MPs) &amp; Senate</text>' +
                 '<rect x="370" y="8" width="160" height="50" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>' +
-                '<text x="450" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Judicial</text>' +
-                '<text x="450" y="45" text-anchor="middle" font-size="9.5" fill="var(--muted)">Independent Courts</text>' +
+                '<text x="450" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Judicial</text>' +
+                '<text x="450" y="50" text-anchor="middle" font-size="13" fill="var(--muted)">Independent Courts</text>' +
               '</svg>' +
             '</div>'
           );
@@ -4439,16 +4598,13 @@
           return (
             '<div class="visual-anchor">' +
               '<div class="visual-anchor-label">Quick Anchor: ' + p.name + ' &amp; National Symbols</div>' +
-              '<svg viewBox="0 0 540 58" role="img" aria-label="Key regional and Canada symbols">' +
-                '<rect x="8" y="6" width="168" height="44" rx="7" fill="var(--surface-alt)" stroke="var(--border)"/>' +
-                '<text x="92" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">' + p.name + ' (' + p.joined + ')</text>' +
-                '<text x="92" y="40" text-anchor="middle" font-size="9" fill="var(--muted)">Capital: ' + p.capital + '</text>' +
-                '<rect x="186" y="6" width="168" height="44" rx="7" fill="var(--surface-alt)" stroke="var(--border)"/>' +
-                '<text x="270" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Flag &amp; Anthem</text>' +
-                '<text x="270" y="40" text-anchor="middle" font-size="9" fill="var(--muted)">Flag 1965 · O Canada 1980</text>' +
-                '<rect x="364" y="6" width="168" height="44" rx="7" fill="var(--surface-alt)" stroke="var(--border)"/>' +
-                '<text x="448" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Official Emblems</text>' +
-                '<text x="448" y="40" text-anchor="middle" font-size="9" fill="var(--muted)">' + p.flower + ' · ' + p.bird + '</text>' +
+              '<svg viewBox="0 0 540 98" role="img" aria-label="Key regional and Canada symbols">' +
+                '<rect x="8" y="6" width="524" height="24" rx="7" fill="var(--surface-alt)" stroke="var(--border)"/>' +
+                '<text x="270" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">' + p.name + ' (' + p.joined + ') · Capital: ' + p.capital + '</text>' +
+                '<rect x="8" y="36" width="524" height="24" rx="7" fill="var(--surface-alt)" stroke="var(--border)"/>' +
+                '<text x="270" y="52" text-anchor="middle" font-size="13" fill="var(--text)">Flag &amp; Anthem: Flag 1965 · O Canada 1980</text>' +
+                '<rect x="8" y="66" width="524" height="24" rx="7" fill="var(--surface-alt)" stroke="var(--border)"/>' +
+                '<text x="270" y="82" text-anchor="middle" font-size="13" fill="var(--text)">Official Emblems: ' + p.flower + ' · ' + p.bird + '</text>' +
               '</svg>' +
             '</div>'
           );
@@ -4567,7 +4723,7 @@
       }
 
       function ensureToday() {
-        const today = new Date().toISOString().slice(0, 10);
+        const today = localIsoDate();
         if (state.dailyDate !== today) {
           state.dailyDate = today;
           state.dailyCards = 0;
@@ -4594,11 +4750,11 @@
 
       function updateStreak() {
         ensureToday();
-        const today = new Date().toISOString().slice(0, 10);
+        const today = localIsoDate();
         markDayCompleted(today);
         if (state.lastStudyDate === today) return;
-        const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        const twoDaysAgo = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
+        const yest = localIsoDate(localDayOffset(-1));
+        const twoDaysAgo = localIsoDate(localDayOffset(-2));
         const curWeek = getIsoWeekKey(new Date());
         if (state.lastStudyDate === yest) {
           state.streak += 1;
@@ -4759,6 +4915,14 @@
         } catch (e) {}
       }
 
+      function setMobileMoreOpen(open) {
+        const menu = document.getElementById("mobileMoreMenu");
+        const btn = document.getElementById("mobileMoreBtn");
+        if (!menu || !btn) return;
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+      }
+
       function switchView(name) {
         if (name !== "exam" && typeof exam !== "undefined" && exam.proctored && exam.active) {
           registerProctorStrike("You navigated away from the Exam tab");
@@ -4779,6 +4943,10 @@
           moreWrap.classList.toggle("has-active", !!moreWrap.querySelector(".nav-btn.active"));
         }
         document.querySelectorAll(".mobile-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+        const mobileMoreBtnEl = document.getElementById("mobileMoreBtn");
+        if (mobileMoreBtnEl) mobileMoreBtnEl.classList.toggle("active", ["progress", "coach", "tools", "research"].includes(name));
+        document.querySelectorAll(".mobile-more-item").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+        setMobileMoreOpen(false);
         if (name === "dashboard" || name === "progress") renderDashboard();
         if (name === "progress") renderMasteryMap();
         if (name === "coach") renderCoachReport();
@@ -4799,6 +4967,7 @@
         if (e.key === "Escape") {
           const moreWrap = document.getElementById("navMore");
           if (moreWrap && moreWrap.open) moreWrap.open = false;
+          setMobileMoreOpen(false);
         }
       });
       document.getElementById("brandBtn").addEventListener("click", () => switchView("landing"));
@@ -5217,7 +5386,7 @@
             '<div class="elab-box">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
                 '<strong style="font-size:0.84rem;">Self-Explanation Prompt (Dunlosky et al., 2013)</strong>' +
-                '<span class="muted" style="font-size:0.75rem;">Saved automatically to this card</span>' +
+                '<span class="muted" style="font-size:0.82rem;">Saved automatically to this card</span>' +
               '</div>' +
               '<div class="muted" style="font-size:0.82rem;margin-top:0.2rem;">In one sentence: <em>why</em> is this fact true, or what event/rule does it connect to?</div>' +
               '<textarea id="elabNoteInput" placeholder="Example: 1982 patriated the Constitution and added the Charter so Canadians control their own rights..."></textarea>' +
@@ -5900,7 +6069,7 @@
         const reviews = Number(document.getElementById("reviewsSlider").value);
         document.getElementById("reviewsVal").textContent = reviews;
 
-        const W = 680, H = 230, padL = 46, padR = 18, padT = 18, padB = 34;
+        const W = 680, H = 230, padL = 46, padR = 28, padT = 18, padB = 34;
         const plotW = W - padL - padR;
         const plotH = H - padT - padB;
         const days = 30;
@@ -5938,11 +6107,11 @@
 
         const gridLines = [25, 50, 75, 100].map((val) =>
           '<line x1="' + padL + '" y1="' + y(val) + '" x2="' + (W - padR) + '" y2="' + y(val) + '" stroke="var(--border)" stroke-dasharray="4 4"/>' +
-          '<text x="' + (padL - 8) + '" y="' + (y(val) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + val + '%</text>'
+          '<text x="' + (padL - 8) + '" y="' + (y(val) + 4) + '" text-anchor="end" font-size="13" fill="var(--muted)">' + val + '%</text>'
         ).join("");
 
         const xTicks = [0, 7, 14, 21, 30].map((d) =>
-          '<text x="' + x(d) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="var(--muted)">Day ' + d + '</text>'
+          '<text x="' + x(d) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="13" fill="var(--muted)">Day ' + d + '</text>'
         ).join("");
 
         const dots = reviewDays.map((d) =>
@@ -5959,10 +6128,11 @@
             dots +
             xTicks +
             '<g transform="translate(' + (W - 220) + ',' + (padT + 14) + ')">' +
+              '<rect x="-10" y="-22" width="168" height="48" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>' +
               '<rect x="0" y="-9" width="12" height="3" fill="var(--success)"/>' +
-              '<text x="17" y="-4" font-size="11" fill="var(--text)" font-weight="600">Spaced Testing (' + reviews + 'x)</text>' +
+              '<text x="17" y="-4" font-size="13" fill="var(--text)" font-weight="600">Spaced Testing (' + reviews + 'x)</text>' +
               '<rect x="0" y="9" width="12" height="3" fill="var(--accent)"/>' +
-              '<text x="17" y="14" font-size="11" fill="var(--text)" font-weight="600">One-Time Reading</text>' +
+              '<text x="17" y="14" font-size="13" fill="var(--text)" font-weight="600">One-Time Reading</text>' +
             '</g>' +
           '</svg>';
         document.getElementById("curveSvgWrap").innerHTML = svg;
@@ -6195,7 +6365,7 @@
             : skillBarPct(s) + "% to " + (s.level === "prof" ? "Mastered" : "Proficient") + (s.due ? " · " + s.due + " due" : "");
           html += '<button type="button" data-skill-ch="' + s.chapter + '" style="display:flex;align-items:center;gap:0.6rem;width:100%;text-align:left;padding:0.55rem 0.2rem;background:none;border:none;border-bottom:1px solid var(--border);cursor:pointer;color:inherit;">' +
             '<span style="flex:1;font-size:0.92rem;">Ch. ' + s.chapter + ' · ' + s.topic + '</span>' +
-            '<span style="font-size:0.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillFg + ';">' + (s.refresh ? "Refresh" : s.label) + '</span>' +
+            '<span style="font-size:0.82rem;font-weight:700;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillFg + ';">' + (s.refresh ? "Refresh" : s.label) + '</span>' +
             '<span class="muted" style="font-size:0.8rem;min-width:110px;text-align:right;">' + right + '</span></button>';
         });
         html += '<p class="muted" style="font-size:0.8rem;margin-top:0.6rem;">Levels use first answers in each session’s scoring data (attempts accuracy) plus current FSRS recall. Mastered must be proven in a passed mock, and is lost if recall decays under 85%. Tap a skill to practise its chapter.</p>';
@@ -6411,44 +6581,238 @@
       /* ---------------------------------------------------------------
          Tools Page: 1,095-Day Physical Presence Calculator & Test-Day Hub
       --------------------------------------------------------------- */
-      function updatePresenceCalc() {
-        const prEl = document.getElementById("calcPrDays");
-        const tmpEl = document.getElementById("calcTempDays");
-        const absEl = document.getElementById("calcAbsentDays");
-        if (!prEl || !tmpEl || !absEl) return;
-        const pr = Math.max(0, Number(prEl.value) || 0);
-        const tmp = Math.max(0, Number(tmpEl.value) || 0);
-        const absent = Math.max(0, Number(absEl.value) || 0);
-        const tmpCredit = Math.min(365, tmp * 0.5);
-        const netPr = Math.max(0, pr - absent);
-        const total = Math.round((netPr + tmpCredit) * 10) / 10;
-        const target = 1095;
-        const pct = Math.min(100, Math.round((total / target) * 100));
-        const rem = Math.max(0, Math.ceil(target - total));
-        const eligible = total >= target;
+      const CALC_DAY_MS = 86400000;
+      let calcStays = [{ from: "", to: "" }];
 
+      function calcLocalTodayIso() {
+        return localIsoDate();
+      }
+
+      function calcParseDate(value) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+        if (!m) return null;
+        const y = Number(m[1]);
+        const mo = Number(m[2]) - 1;
+        const day = Number(m[3]);
+        const d = new Date(Date.UTC(y, mo, day));
+        if (d.getUTCFullYear() !== y || d.getUTCMonth() !== mo || d.getUTCDate() !== day) return null;
+        return d;
+      }
+
+      function calcAddDays(d, n) {
+        return new Date(d.getTime() + n * CALC_DAY_MS);
+      }
+
+      function calcYearsBefore(d, years) {
+        const y = d.getUTCFullYear() - years;
+        const m = d.getUTCMonth();
+        const lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        return new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), lastDay)));
+      }
+
+      function calcFormatDate(d) {
+        return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+      }
+
+      // Count days physically in Canada inside the 5 years ending on applyDate.
+      // A stay with no end date is treated as ongoing up to applyDate.
+      // Overlaps are merged so the same day is never counted twice.
+      function calcPresenceOn(applyDate, prDate, stays) {
+        const windowStart = calcYearsBefore(applyDate, 5);
+        const ranges = [];
+        stays.forEach((stay) => {
+          const from = calcParseDate(stay.from);
+          if (!from) return;
+          const to = calcParseDate(stay.to) || applyDate;
+          if (to < from) return;
+          const start = Math.max(from.getTime(), windowStart.getTime());
+          const end = Math.min(to.getTime(), applyDate.getTime());
+          if (start <= end) ranges.push({ start: start, end: end });
+        });
+        ranges.sort((a, b) => a.start - b.start);
+        const merged = [];
+        ranges.forEach((r) => {
+          const last = merged[merged.length - 1];
+          if (last && r.start <= last.end + CALC_DAY_MS) last.end = Math.max(last.end, r.end);
+          else merged.push({ start: r.start, end: r.end });
+        });
+        const prMs = prDate ? prDate.getTime() : null;
+        let prDays = 0;
+        let prePrDays = 0;
+        merged.forEach((r) => {
+          const days = (r.end - r.start) / CALC_DAY_MS + 1;
+          if (prMs === null || prMs > r.end) {
+            prePrDays += days;
+          } else if (prMs <= r.start) {
+            prDays += days;
+          } else {
+            prePrDays += (prMs - CALC_DAY_MS - r.start) / CALC_DAY_MS + 1;
+            prDays += (r.end - prMs) / CALC_DAY_MS + 1;
+          }
+        });
+        const prePrCredit = Math.min(365, prePrDays / 2);
+        return {
+          windowStart: windowStart,
+          windowEnd: applyDate,
+          prDays: prDays,
+          prePrDays: prePrDays,
+          prePrCredit: prePrCredit,
+          total: prDays + prePrCredit
+        };
+      }
+
+      // Earliest date to reach 1,095 days if the person stays in Canada every day.
+      function calcEarliestDate(applyDate, prDate, stays) {
+        if (!prDate) return null;
+        const now = new Date();
+        const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+        const startBase = applyDate.getTime() > today.getTime() ? applyDate : today;
+        const ongoingFrom = startBase.toISOString().slice(0, 10);
+        const validStays = stays.filter((s) => calcParseDate(s.from));
+        let testDate = new Date(startBase.getTime());
+        for (let i = 0; i < 3660; i++) {
+          testDate = calcAddDays(testDate, 1);
+          const simStays = validStays.concat([{ from: ongoingFrom, to: testDate.toISOString().slice(0, 10) }]);
+          if (calcPresenceOn(testDate, prDate, simStays).total >= 1095) return testDate;
+        }
+        return null;
+      }
+
+      function renderCalcStays() {
+        const wrap = document.getElementById("calcStays");
+        if (!wrap) return;
+        wrap.innerHTML = calcStays.map((stay, i) => {
+          const n = i + 1;
+          return '<div class="calc-stay-row" data-stay-row="' + i + '">'
+            + '<div class="calc-field"><label for="calcStayFrom' + i + '">From</label>'
+            + '<input type="date" id="calcStayFrom' + i + '" data-stay="from" aria-label="Stay ' + n + ' start date" value="' + (stay.from || "") + '" /></div>'
+            + '<div class="calc-field"><label for="calcStayTo' + i + '">To</label>'
+            + '<input type="date" id="calcStayTo' + i + '" data-stay="to" aria-label="Stay ' + n + ' end date, leave empty if still in Canada" value="' + (stay.to || "") + '" /></div>'
+            + '<button type="button" class="btn btn-sm calc-stay-remove" data-stay-remove="' + i + '" aria-label="Remove stay ' + n + '">Remove</button>'
+            + '</div>';
+        }).join("");
+      }
+
+      function updatePresenceCalc() {
+        const applyEl = document.getElementById("calcApplyDate");
+        const prEl = document.getElementById("calcPrDate");
+        if (!applyEl || !prEl) return;
         const box = document.getElementById("calcResultBox");
         const head = document.getElementById("calcHeadline");
         const pctEl = document.getElementById("calcPct");
         const bar = document.getElementById("calcBarFill");
         const brk = document.getElementById("calcBreakdown");
+        if (!box || !head || !pctEl || !bar || !brk) return;
 
-        if (box) box.classList.toggle("eligible", eligible);
-        if (head) head.textContent = eligible
-          ? "Estimated Eligible: " + total + " / 1,095 days"
-          : total + " / 1,095 days (" + rem + " days remaining)";
-        if (pctEl) pctEl.textContent = pct + "%";
-        if (bar) bar.style.width = pct + "%";
-        if (brk) {
-          const eta = eligible ? "You appear to meet the 1,095-day physical presence threshold."
-            : "At 1 day/day continuously in Canada, earliest estimate: " + new Date(Date.now() + rem * 86400000).toLocaleDateString() + ".";
-          brk.innerHTML = "Net PR days: <strong>" + netPr + "</strong> + Temp resident credit (0.5&times;, max 365): <strong>" + tmpCredit + "</strong>. " + eta;
+        const applyDate = calcParseDate(applyEl.value);
+        const prRaw = (prEl.value || "").trim();
+        const prDate = calcParseDate(prRaw);
+        const errors = [];
+        if (!applyDate) errors.push("Pick the date you plan to apply.");
+        if (prRaw && !prDate) errors.push("The permanent resident date is not valid.");
+        calcStays.forEach((stay, i) => {
+          if (!stay.from && !stay.to) return;
+          const n = i + 1;
+          const from = calcParseDate(stay.from);
+          const to = stay.to ? calcParseDate(stay.to) : null;
+          if (!stay.from) errors.push("Stay " + n + " has an end date but no start date.");
+          else if (!from) errors.push("Stay " + n + " has an invalid start date.");
+          else if (stay.to && !to) errors.push("Stay " + n + " has an invalid end date.");
+          else if (to && to < from) errors.push("Stay " + n + " ends before it starts.");
+        });
+
+        if (errors.length) {
+          box.classList.remove("eligible");
+          head.textContent = "Enter dates to see your estimate";
+          pctEl.textContent = "\u2014";
+          bar.style.width = "0%";
+          brk.innerHTML = '<span style="color:var(--accent);font-weight:600;">' + errors.join(" ") + '</span>';
+          return;
         }
+
+        const res = calcPresenceOn(applyDate, prDate, calcStays);
+        const total = Math.round(res.total * 10) / 10;
+        const target = 1095;
+        const pct = Math.min(100, Math.round((total / target) * 100));
+        const remaining = Math.max(0, Math.ceil(target - total));
+        const eligible = total >= target;
+
+        box.classList.toggle("eligible", eligible);
+        head.textContent = eligible
+          ? "Estimated Eligible: " + total + " / 1,095 days"
+          : total + " / 1,095 days (" + remaining + " days remaining)";
+        pctEl.textContent = pct + "%";
+        bar.style.width = pct + "%";
+
+        let summary = "5-year window: <strong>" + calcFormatDate(res.windowStart) + "</strong> to <strong>" + calcFormatDate(res.windowEnd) + "</strong>. ";
+        if (prDate) {
+          summary += "Days in Canada on or after your PR date: <strong>" + res.prDays + "</strong> (1 day each). "
+            + "Days before your PR date: <strong>" + res.prePrDays + "</strong> &rarr; <strong>" + res.prePrCredit + "</strong> days credit (0.5 each, max 365). ";
+        } else {
+          summary += "No PR date set: <strong>" + res.prePrDays + "</strong> days in Canada before PR &rarr; <strong>" + res.prePrCredit + "</strong> days credit (0.5 each, max 365). ";
+        }
+        if (total === 0) {
+          summary += "No stay dates fall inside this 5-year window yet. ";
+        } else if (eligible) {
+          summary += "You appear to meet the 1,095-day physical presence threshold on this application date. ";
+        } else if (!prDate) {
+          summary += "Add your PR date to see an earliest date, because days before PR are capped at 365 days. ";
+        } else {
+          const eta = calcEarliestDate(applyDate, prDate, calcStays);
+          summary += eta
+            ? "If you stay in Canada every day from now on, the earliest you would reach 1,095 days is about <strong>" + calcFormatDate(eta) + "</strong> (estimate)."
+            : "At this pace you would need more than 10 years of continuous residence in Canada to reach 1,095 days.";
+        }
+        brk.innerHTML = summary;
       }
-      ["calcPrDays", "calcTempDays", "calcAbsentDays"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("input", updatePresenceCalc);
-      });
+
+      const calcApplyEl = document.getElementById("calcApplyDate");
+      const calcPrEl = document.getElementById("calcPrDate");
+      const calcStaysEl = document.getElementById("calcStays");
+      const calcAddBtn = document.getElementById("calcAddStayBtn");
+      if (calcApplyEl) {
+        calcApplyEl.value = calcLocalTodayIso();
+        calcApplyEl.addEventListener("input", updatePresenceCalc);
+        calcApplyEl.addEventListener("change", updatePresenceCalc);
+      }
+      if (calcPrEl) {
+        calcPrEl.addEventListener("input", updatePresenceCalc);
+        calcPrEl.addEventListener("change", updatePresenceCalc);
+      }
+      renderCalcStays();
+      if (calcStaysEl) {
+        const syncCalcStay = (e) => {
+          const row = e.target.closest("[data-stay-row]");
+          if (!row || !e.target.dataset.stay) return;
+          const idx = Number(row.dataset.stayRow);
+          if (!calcStays[idx]) return;
+          calcStays[idx][e.target.dataset.stay] = e.target.value;
+          updatePresenceCalc();
+        };
+        calcStaysEl.addEventListener("input", syncCalcStay);
+        calcStaysEl.addEventListener("change", syncCalcStay);
+        calcStaysEl.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-stay-remove]");
+          if (!btn) return;
+          const idx = Number(btn.dataset.stayRemove);
+          calcStays.splice(idx, 1);
+          if (!calcStays.length) calcStays.push({ from: "", to: "" });
+          renderCalcStays();
+          updatePresenceCalc();
+          if (calcAddBtn) calcAddBtn.focus();
+        });
+      }
+      if (calcAddBtn) {
+        calcAddBtn.addEventListener("click", () => {
+          calcStays.push({ from: "", to: "" });
+          renderCalcStays();
+          const rows = calcStaysEl ? calcStaysEl.querySelectorAll("[data-stay-row]") : [];
+          const last = rows[rows.length - 1];
+          const firstInput = last ? last.querySelector('input[data-stay="from"]') : null;
+          if (firstInput) firstInput.focus();
+          updatePresenceCalc();
+        });
+      }
       const toolsPrintBtn = document.getElementById("toolsPrintBtn");
       if (toolsPrintBtn) toolsPrintBtn.addEventListener("click", () => window.print());
       const toolsChkBtn = document.getElementById("toolsChecklistBtn");
@@ -6571,7 +6935,7 @@
               '<circle cx="29" cy="29" r="' + r + '" fill="none" stroke="var(--surface-alt)" stroke-width="6"/>' +
               '<circle cx="29" cy="29" r="' + r + '" fill="none" stroke="' + (goalMet ? "var(--success)" : "var(--accent)") + '" stroke-width="6" ' +
                 'stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 29 29)"/>' +
-              '<text x="29" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text)">' + pct + '%</text>' +
+              '<text x="29" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">' + pct + '%</text>' +
             '</svg>';
         }
         const sumEl = document.getElementById("processSummary");
@@ -6595,13 +6959,13 @@
         if (stripEl) {
           const labels = ["M", "T", "W", "T", "F", "S", "S"];
           const now = new Date();
-          const todayIso = now.toISOString().slice(0, 10);
+          const todayIso = localIsoDate(now);
           const dayIdx = (now.getDay() + 6) % 7; // Mon=0..Sun=6
           const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayIdx);
           const doneSet = new Set(Array.isArray(state.completedDays) ? state.completedDays : []);
           stripEl.innerHTML = labels.map((lbl, i) => {
             const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
-            const iso = d.toISOString().slice(0, 10);
+            const iso = localIsoDate(d);
             const isDone = doneSet.has(iso) || (iso === todayIso && (cardsToday > 0 || pomosToday > 0));
             return '<div class="day-dot' + (isDone ? ' done' : '') + (iso === todayIso ? ' today' : '') + '" title="' + iso + '">' + lbl + '</div>';
           }).join("");
@@ -7197,6 +7561,7 @@
       let guideFocusMode = false; // false = Accordion all sections, true = Step-by-step Focus Reader
       let guideStepIdx = 0;
       let guideShowFacts = false;
+      let guideCollapsed = {}; // chapterNum -> { sectionIdx: true } for accordion state
       let guideMicroPick = {}; // chapterNum -> selected opt index
       let guideSortState = {}; // chapterNum -> shuffled array of original indices
       let guideSortMsg = {};   // chapterNum -> feedback string
@@ -7333,8 +7698,8 @@
             + '<line x1="40" y1="54" x2="640" y2="54" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>'
             + [['1497','Cabot',55],['1608','Quebec City',165],['1774','Quebec Act',275],['1867','Confederation',390],['1917','Vimy Ridge',510],['1982','Charter',620]].map(([yr,lbl,x]) =>
                 '<circle cx="'+x+'" cy="54" r="7" fill="#c81e1e"/>'
-                + '<text x="'+x+'" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">'+yr+'</text>'
-                + '<text x="'+x+'" y="84" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.82">'+lbl+'</text>'
+                + '<text x="'+x+'" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+yr+'</text>'
+                + '<text x="'+x+'" y="84" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.82">'+lbl+'</text>'
               ).join('')
             + '</svg></div>';
         }
@@ -7349,34 +7714,34 @@
                 const y = row === 0 ? 12 : 62;
                 const fill = i === 6 ? '#15803d' : '#2563eb';
                 return '<rect x="'+x+'" y="'+y+'" width="150" height="36" rx="8" fill="'+fill+'" fill-opacity="0.14" stroke="'+fill+'" stroke-width="1.5"/>'
-                  + '<text x="'+(x+75)+'" y="'+(y+22)+'" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">'+st+'</text>';
+                  + '<text x="'+(x+75)+'" y="'+(y+22)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+st+'</text>';
               }).join('')
             + '</svg></div>';
         }
         if (chNum === 7) {
           return '<div class="guide-diagram"><div class="guide-diagram-title">Court Hierarchy &amp; Policing Matrix</div>'
             + '<svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Canadian court hierarchy">'
-            + '<rect x="190" y="10" width="300" height="34" rx="8" fill="#c81e1e" fill-opacity="0.14" stroke="#c81e1e" stroke-width="1.5"/>'
-            + '<text x="340" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Supreme Court of Canada (9 Judges — Final)</text>'
+            + '<rect x="160" y="10" width="360" height="34" rx="8" fill="#c81e1e" fill-opacity="0.14" stroke="#c81e1e" stroke-width="1.5"/>'
+            + '<text x="340" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Supreme Court of Canada (9 Judges — Final)</text>'
             + '<line x1="340" y1="44" x2="340" y2="58" stroke="#9ca3af" stroke-width="2"/>'
             + '<rect x="150" y="58" width="380" height="32" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>'
-            + '<text x="340" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Federal &amp; Provincial Courts of Appeal</text>'
+            + '<text x="340" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Federal &amp; Provincial Courts of Appeal</text>'
             + '<line x1="340" y1="90" x2="340" y2="104" stroke="#9ca3af" stroke-width="2"/>'
-            + '<rect x="85" y="104" width="245" height="32" rx="8" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.5"/>'
-            + '<text x="207" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Superior / Trial Courts</text>'
-            + '<rect x="350" y="104" width="245" height="32" rx="8" fill="#15803d" fill-opacity="0.12" stroke="#15803d" stroke-width="1.5"/>'
-            + '<text x="472" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Provincial Courts (Traffic / Small Claims)</text>'
-            + '<text x="340" y="160" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.82">Policing Tiers: RCMP (National + Most Provinces) · Provincial Police (ON/QC/NL) · Municipal Police (Cities)</text>'
+            + '<rect x="30" y="104" width="295" height="32" rx="8" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.5"/>'
+            + '<text x="178" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Superior / Trial Courts</text>'
+            + '<rect x="355" y="104" width="295" height="32" rx="8" fill="#15803d" fill-opacity="0.12" stroke="#15803d" stroke-width="1.5"/>'
+            + '<text x="503" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Provincial Courts (Traffic / Small Claims)</text>'
+            + '<text x="340" y="160" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.82">Policing Tiers: RCMP (National + Most Provinces) · Provincial Police (ON/QC/NL) · Municipal Police (Cities)</text>'
             + '</svg></div>';
         }
         if (chNum === 10) {
           const prov = (typeof state !== "undefined" && state.provinceCode) ? state.provinceCode : "AB";
           const regions = [
-            ['Northern Territories','YT · NT · NU',200,8,280,['YT','NT','NU']],
-            ['West Coast','BC',20,62,120,['BC']],
-            ['Prairies','AB · SK · MB',155,62,175,['AB','SK','MB']],
-            ['Central Canada','ON · QC',345,62,175,['ON','QC']],
-            ['Atlantic','NB · NS · PE · NL',535,62,125,['NB','NS','PE','NL']]
+            ['Northern Territories','YT · NT · NU',200,6,280,['YT','NT','NU']],
+            ['West Coast','BC',20,64,120,['BC']],
+            ['Prairies','AB · SK · MB',155,64,175,['AB','SK','MB']],
+            ['Central Canada','ON · QC',345,64,175,['ON','QC']],
+            ['Atlantic','NB · NS · PE · NL',535,64,125,['NB','NS','PE','NL']]
           ];
           return '<div class="guide-diagram"><div class="guide-diagram-title">5 Regions of Canada (Your Province Highlighted: ' + prov + ')</div>'
             + '<svg viewBox="0 0 680 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five regions of Canada">'
@@ -7384,9 +7749,9 @@
                 const active = list.includes(prov);
                 const stroke = active ? '#c81e1e' : '#64748b';
                 const op = active ? '0.2' : '0.09';
-                return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="46" rx="9" fill="'+stroke+'" fill-opacity="'+op+'" stroke="'+stroke+'" stroke-width="'+(active?2.2:1.2)+'"/>'
-                  + '<text x="'+(x+w/2)+'" y="'+(y+20)+'" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">'+name+'</text>'
-                  + '<text x="'+(x+w/2)+'" y="'+(y+36)+'" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.82">'+codes+'</text>';
+                return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="50" rx="9" fill="'+stroke+'" fill-opacity="'+op+'" stroke="'+stroke+'" stroke-width="'+(active?2.2:1.2)+'"/>'
+                  + '<text x="'+(x+w/2)+'" y="'+(y+20)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+name+'</text>'
+                  + '<text x="'+(x+w/2)+'" y="'+(y+40)+'" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.82">'+codes+'</text>';
               }).join('')
             + '</svg></div>';
         }
@@ -7506,9 +7871,12 @@
             const bullets = (sec.bullets && sec.bullets.length)
               ? '<ul>' + sec.bullets.map((b) => '<li>' + b + '</li>').join("") + '</ul>'
               : '';
-            return '<div class="guide-section" data-sec-idx="' + idx + '">'
-              + '<div class="guide-section-head"><h3>' + sec.heading + '</h3><span class="guide-chev">&#9662;</span></div>'
-              + '<div class="guide-section-body"><p>' + sec.body + '</p>' + bullets + renderSecCheckHtml(idx) + '</div>'
+            const collapsed = !!(guideCollapsed[ch.num] && guideCollapsed[ch.num][idx]);
+            const headId = 'guideSecHead-' + ch.num + '-' + idx;
+            const bodyId = 'guideSecBody-' + ch.num + '-' + idx;
+            return '<div class="guide-section' + (collapsed ? ' collapsed' : '') + '" data-sec-idx="' + idx + '">'
+              + '<h3 class="guide-section-heading"><button type="button" class="guide-section-head" id="' + headId + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '" aria-controls="' + bodyId + '"><span class="guide-section-title">' + sec.heading + '</span><span class="guide-chev" aria-hidden="true">&#9662;</span></button></h3>'
+              + '<div class="guide-section-body" id="' + bodyId + '" role="region" aria-labelledby="' + headId + '"><p>' + sec.body + '</p>' + bullets + renderSecCheckHtml(idx) + '</div>'
               + '</div>';
           }).join("");
         }
@@ -7647,7 +8015,15 @@
           reader.querySelectorAll(".guide-section-head").forEach((head) => {
             head.addEventListener("click", () => {
               const card = head.closest(".guide-section");
-              if (card) card.classList.toggle("collapsed");
+              if (!card) return;
+              const collapsed = card.classList.toggle("collapsed");
+              head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+              const idx = Number(card.dataset.secIdx);
+              if (card.dataset.secIdx !== undefined && Number.isInteger(idx)) {
+                if (!guideCollapsed[ch.num]) guideCollapsed[ch.num] = {};
+                if (collapsed) guideCollapsed[ch.num][idx] = true;
+                else delete guideCollapsed[ch.num][idx];
+              }
             });
           });
         }
@@ -8459,7 +8835,20 @@
           roBtn.setAttribute("aria-expanded", String(!open));
         });
       }
-      document.querySelectorAll(".mobile-tab-btn").forEach((btn) => {
+      const mobileMoreBtn = document.getElementById("mobileMoreBtn");
+      const mobileMoreMenu = document.getElementById("mobileMoreMenu");
+      if (mobileMoreBtn && mobileMoreMenu) {
+        mobileMoreBtn.addEventListener("click", () => setMobileMoreOpen(mobileMoreMenu.hidden));
+        mobileMoreMenu.querySelectorAll(".mobile-more-item").forEach((btn) => {
+          btn.addEventListener("click", () => switchView(btn.dataset.view));
+        });
+        document.addEventListener("click", (e) => {
+          if (mobileMoreMenu.hidden) return;
+          if (mobileMoreBtn.contains(e.target) || mobileMoreMenu.contains(e.target)) return;
+          setMobileMoreOpen(false);
+        });
+      }
+      document.querySelectorAll(".mobile-tab-btn[data-view]").forEach((btn) => {
         btn.addEventListener("click", () => switchView(btn.dataset.view));
       });
       document.addEventListener("keydown", (e) => {
