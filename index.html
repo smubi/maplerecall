@@ -2319,14 +2319,14 @@
       border-color: var(--accent-hover);
     }
 
-    /* Editorial Almanac Landing Hero (left-aligned, no generic centered SaaS gradient box) */
+    /* Landing Hero — centred, calm paper look matching the new landing mock */
     .landing-hero {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: 8px;
       box-shadow: none;
-      text-align: left;
+      text-align: center;
       padding: 2.5rem 2.4rem 2rem;
     }
     .landing-badge {
@@ -2340,18 +2340,18 @@
     }
     [data-theme="dark"] .landing-badge { color: var(--pine); }
     .landing-hero h1 {
-      margin: 0 0 0.85rem 0;
-      max-width: 18ch;
+      margin: 0 auto 0.85rem;
+      max-width: 22ch;
       font-size: clamp(2.1rem, 4.6vw, 3.1rem);
       line-height: 1.07;
     }
     .landing-sub {
-      margin: 0 0 1.45rem 0;
-      max-width: 56ch;
+      margin: 0 auto 1.45rem;
+      max-width: 60ch;
       font-size: 1.02rem;
     }
     .landing-ctas {
-      justify-content: flex-start;
+      justify-content: center;
       margin-bottom: 1.35rem;
     }
     .landing-cta-main {
@@ -2359,45 +2359,80 @@
       padding: 0.76rem 1.45rem !important;
     }
     .landing-pace-wrap {
-      margin: 0 0 1.4rem 0;
-      max-width: 100%;
-      text-align: left;
+      margin: 0 auto 1.4rem;
+      max-width: 640px;
+      text-align: center;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.72rem 0.9rem;
     }
-    .landing-pace-wrap .pace-presets { justify-content: flex-start !important; }
+    .landing-pace-wrap .pace-presets { justify-content: center !important; }
     .landing-stats {
       max-width: 100%;
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
-      text-align: left;
+      border-top: none;
+      padding-top: 0;
+      text-align: center;
+    }
+    .landing-stats > div {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 0.85rem;
     }
     .landing-stat-num {
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--accent);
     }
+    .landing-stats > div:last-child .landing-stat-num { color: var(--pine); }
+    .landing-grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .landing-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
       border-radius: 8px;
       border: 1px solid var(--border);
-      border-left: 3px solid var(--pine);
       box-shadow: none;
+      padding: 1.1rem 1.2rem;
     }
     .landing-feat-icon {
-      border-radius: 4px;
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      margin-bottom: 0;
       background: var(--surface-alt);
-      color: var(--text);
+      color: var(--pine);
       font-family: var(--font-mono);
+      font-size: 0.85rem;
       border: 1px solid var(--border);
     }
+    .landing-feat-body { min-width: 0; }
+    .landing-feat h3 { margin: 0 0 0.25rem; font-size: 0.95rem; }
+    .landing-feat p { font-size: 0.86rem; }
     .landing-ch-card, .landing-bottom-cta {
       border-radius: 8px;
       box-shadow: none;
     }
     .landing-bottom-cta {
-      border-top: 3px solid var(--pine);
+      background: #9e1b20;
+      border: none;
+      color: #fffdf8;
+      padding: 2.4rem 1.5rem;
+    }
+    .landing-bottom-cta h2 { color: #fffdf8; }
+    .landing-bottom-cta p { color: rgba(255, 253, 248, 0.9); }
+    .landing-bottom-cta .btn-primary {
+      background: #fffdf8;
+      border-color: #fffdf8;
+      color: #9e1b20;
+    }
+    .landing-bottom-cta .btn-primary:hover {
+      background: #f5efe3;
+      border-color: #f5efe3;
     }
     .landing-footer {
       margin-top: 1.2rem;
@@ -2924,33 +2959,45 @@
         <div class="landing-grid-3">
           <div class="landing-feat">
             <div class="landing-feat-icon">1</div>
-            <h3>Brings questions back at the right time</h3>
-            <p>Spaced review schedules each question for your real test date.</p>
+            <div class="landing-feat-body">
+              <h3>Brings questions back at the right time</h3>
+              <p>Spaced review schedules each question for your real test date.</p>
+            </div>
           </div>
           <div class="landing-feat">
             <div class="landing-feat-icon">2</div>
-            <h3>Tests before it teaches</h3>
-            <p>A 5-question pretest and quick checks make you guess first, so answers stick.</p>
+            <div class="landing-feat-body">
+              <h3>Tests before it teaches</h3>
+              <p>A 5-question pretest and quick checks make you guess first, so answers stick.</p>
+            </div>
           </div>
           <div class="landing-feat">
             <div class="landing-feat-icon">3</div>
-            <h3>Mixes topics on purpose</h3>
-            <p>Mixed-topic review builds real recall, even when it feels harder.</p>
+            <div class="landing-feat-body">
+              <h3>Mixes topics on purpose</h3>
+              <p>Mixed-topic review builds real recall, even when it feels harder.</p>
+            </div>
           </div>
           <div class="landing-feat">
             <div class="landing-feat-icon">4</div>
-            <h3>Tracks what you really know</h3>
-            <p>Confidence ratings catch lucky guesses and confident mistakes.</p>
+            <div class="landing-feat-body">
+              <h3>Tracks what you really know</h3>
+              <p>Confidence ratings catch lucky guesses and confident mistakes.</p>
+            </div>
           </div>
           <div class="landing-feat">
             <div class="landing-feat-icon">5</div>
-            <h3>Explains every answer</h3>
-            <p>Wrong picks are flagged and sent back to review until you own them.</p>
+            <div class="landing-feat-body">
+              <h3>Explains every answer</h3>
+              <p>Wrong picks are flagged and sent back to review until you own them.</p>
+            </div>
           </div>
           <div class="landing-feat">
             <div class="landing-feat-icon">6</div>
-            <h3>Shows the science inside the app</h3>
-            <p>Every method cites a published study, with the link, on a Research page.</p>
+            <div class="landing-feat-body">
+              <h3>Shows the science inside the app</h3>
+              <p>Every method cites a published study, with the link, on a Research page.</p>
+            </div>
           </div>
         </div>
       </div>
