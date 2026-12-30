@@ -2,7 +2,7 @@
 // RELEASE RULE: bump CACHE_NAME on every release (v4, v5, ...). The activate
 // handler deletes every older cache, so the bump is what frees returning
 // users from a stale page after questions or code change.
-const CACHE_NAME = "maplerecall-v6";
+const CACHE_NAME = "maplerecall-v7";
 const PRECACHE_URLS = [
   "./",
   "./canadian_citizenship_prep.html",
