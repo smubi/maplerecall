@@ -2,7 +2,7 @@
 // RELEASE RULE: bump CACHE_NAME on every release (v4, v5, ...). The activate
 // handler deletes every older cache, so the bump is what frees returning
 // users from a stale page after questions or code change.
-const CACHE_NAME = "maplerecall-v12";
+const CACHE_NAME = "maplerecall-v13";
 const PRECACHE_URLS = [
   "./",
   "./canadian_citizenship_prep.html",
@@ -18,7 +18,7 @@ const PRECACHE_URLS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url)))
+      Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(new Request(url, { cache: "reload" }))))
     )
   );
   self.skipWaiting();
@@ -38,6 +38,24 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Page loads: try the network first so a new release shows up at once,
+  // and fall back to the saved copy only when offline.
+  const isPage = event.request.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+  if (isPage) {
+    event.respondWith(
+      fetch(event.request, { cache: "no-cache" }).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      }).catch(() =>
+        caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
+      )
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
@@ -47,15 +65,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return res;
-      }).catch(() => {
-        // Offline fallback is for page loads only. Returning the app HTML
-        // for a failed asset (manifest.json, icons, ...) corrupts it —
-        // non-navigation requests get a real network error instead.
-        if (event.request.mode === "navigate") {
-          return caches.match("./index.html");
-        }
-        return Response.error();
-      });
+      }).catch(() => Response.error());
     })
   );
 });
