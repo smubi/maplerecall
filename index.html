@@ -3408,7 +3408,10 @@
           <label for="flashTopicFilter" style="font-size:0.85rem;font-weight:600;">Topic:</label>
           <select id="flashTopicFilter"></select>
         </div>
-        <span class="pill" id="flashCounter">Card 1 of 36</span>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <span class="pill" id="flashCounter">Card 1 of 36</span>
+          <button class="star-btn" id="flashStarBtn" type="button" title="Save to Starred Watchlist">&#9734; Star</button>
+        </div>
       </div>
 
       <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
@@ -5791,13 +5794,31 @@
 
       function buildFlashQueue() {
         const filter = document.getElementById("flashTopicFilter").value;
-        flashList = filter === "ALL" ? interleave(QUESTIONS) : shuffle(QUESTIONS.filter((q) => q.topic === filter));
+        if (filter === "ALL") {
+          flashList = interleave(QUESTIONS);
+        } else if (filter === "STARRED") {
+          flashList = shuffle(QUESTIONS.filter((q) => isStarred(q.id)));
+        } else {
+          flashList = shuffle(QUESTIONS.filter((q) => q.topic === filter));
+        }
         flashIdx = 0;
         flashFlipped = false;
       }
 
       function renderFlashcard() {
         if (flashList.length === 0) buildFlashQueue();
+        if (flashList.length === 0) {
+          document.getElementById("flashCounter").textContent = "Card 0 of 0";
+          document.getElementById("flashTopicBadge").textContent = "Starred";
+          document.getElementById("flashFront").textContent = "No starred questions yet. Open Study and tap the star on any question to add it here.";
+          document.getElementById("flashBack").textContent = "";
+          document.getElementById("flashBack").style.display = "none";
+          document.getElementById("flashHint").textContent = "";
+          document.getElementById("flashRateBar").style.visibility = "hidden";
+          const fsbEmpty = document.getElementById("flashStarBtn");
+          if (fsbEmpty) fsbEmpty.style.display = "none";
+          return;
+        }
         const q = flashList[flashIdx];
         const c = getCardState(q.id);
         document.getElementById("flashCounter").textContent = "Card " + (flashIdx + 1) + " of " + flashList.length;
@@ -5814,6 +5835,7 @@
         document.getElementById("flashEasyHint").textContent = computeNextSchedule(c, 5).label;
         const fsb = document.getElementById("flashStarBtn");
         if (fsb) {
+          fsb.style.display = "";
           const on = isStarred(q.id);
           fsb.classList.toggle("starred", on);
           fsb.innerHTML = on ? "&#9733; Starred" : "&#9734; Star";
