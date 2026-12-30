@@ -3655,7 +3655,7 @@
         </div>
         <div class="calc-stays" id="calcStays"></div>
         <p class="muted" style="font-size:0.78rem;margin:0.4rem 0 0;">Leave the end date empty if you are still in Canada. Overlapping stays are counted once.</p>
-        <div class="calc-result-box" id="calcResultBox">
+        <div class="calc-result-box" id="calcResultBox" aria-live="polite">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
             <strong id="calcHeadline" style="font-family:var(--font-serif);font-size:1.15rem;">Calculating...</strong>
             <span id="calcPct" style="font-family:var(--font-mono);font-size:0.86rem;font-weight:700;">0%</span>
@@ -3860,7 +3860,7 @@
   <button type="button" class="mobile-tab-btn" data-view="review"><span>&#9889;</span><span>Review</span></button>
   <button type="button" class="mobile-tab-btn" data-view="exam"><span>&#128221;</span><span>Exam</span></button>
   <button type="button" class="mobile-tab-btn mobile-more-btn" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">&#8943;</span><span>More</span></button>
-  <div class="mobile-more-menu" id="mobileMoreMenu" aria-label="More pages" hidden>
+  <div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="More pages" hidden>
     <button type="button" class="mobile-more-item" data-view="progress"><span class="mobile-more-ico" aria-hidden="true">&#128200;</span><span><strong>Progress</strong><small>Stats, badges and backups</small></span></button>
     <button type="button" class="mobile-more-item" data-view="coach"><span class="mobile-more-ico" aria-hidden="true">&#129309;</span><span><strong>Coach report</strong><small>Shareable readiness page</small></span></button>
     <button type="button" class="mobile-more-item" data-view="tools"><span class="mobile-more-ico" aria-hidden="true">&#129518;</span><span><strong>Tools</strong><small>1,095-day calculator and test-day hub</small></span></button>
@@ -4275,7 +4275,7 @@
         streak: 0,
         lastStudyDate: null,
         lastExam: null,     // { score, total, passed, date }
-        examDate: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
+        examDate: localIsoDate(localDayOffset(14)),
         examDateSet: false,
         masteryPassed: {},
         badges: {},
@@ -4314,7 +4314,16 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return structuredCloneSafe(DEFAULT_STATE);
           const parsed = JSON.parse(raw);
-          return Object.assign(structuredCloneSafe(DEFAULT_STATE), parsed);
+          const merged = Object.assign(structuredCloneSafe(DEFAULT_STATE), parsed);
+          // Older versions saved daily dates in UTC, which can be one local day
+          // ahead. A real study date is never after the local today.
+          const today = localIsoDate();
+          if (merged.lastStudyDate && merged.lastStudyDate > today) merged.lastStudyDate = today;
+          if (merged.dailyDate && merged.dailyDate > today) merged.dailyDate = today;
+          if (Array.isArray(merged.completedDays)) {
+            merged.completedDays = [...new Set(merged.completedDays.filter((d) => typeof d === "string" && d <= today))].sort();
+          }
+          return merged;
         } catch (e) {
           return structuredCloneSafe(DEFAULT_STATE);
         }
@@ -4919,11 +4928,13 @@
         const menu = document.getElementById("mobileMoreMenu");
         const btn = document.getElementById("mobileMoreBtn");
         if (!menu || !btn) return;
+        if (!open && menu.contains(document.activeElement)) btn.focus();
         menu.hidden = !open;
         btn.setAttribute("aria-expanded", String(open));
       }
 
       function switchView(name) {
+        setMobileMoreOpen(false);
         if (name !== "exam" && typeof exam !== "undefined" && exam.proctored && exam.active) {
           registerProctorStrike("You navigated away from the Exam tab");
           if (exam.active) {
@@ -4946,7 +4957,6 @@
         const mobileMoreBtnEl = document.getElementById("mobileMoreBtn");
         if (mobileMoreBtnEl) mobileMoreBtnEl.classList.toggle("active", ["progress", "coach", "tools", "research"].includes(name));
         document.querySelectorAll(".mobile-more-item").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
-        setMobileMoreOpen(false);
         if (name === "dashboard" || name === "progress") renderDashboard();
         if (name === "progress") renderMasteryMap();
         if (name === "coach") renderCoachReport();
@@ -6504,7 +6514,7 @@
         if (!p) return;
         state.studyPreset = key;
         state.examDateSet = true;
-        state.examDate = new Date(Date.now() + p.days * 86400000).toISOString().slice(0, 10);
+        state.examDate = localIsoDate(localDayOffset(p.days));
         state.dailyGoal = p.dailyGoal;
         saveState();
         syncPacePresetUI();
@@ -6584,10 +6594,6 @@
       const CALC_DAY_MS = 86400000;
       let calcStays = [{ from: "", to: "" }];
 
-      function calcLocalTodayIso() {
-        return localIsoDate();
-      }
-
       function calcParseDate(value) {
         const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
         if (!m) return null;
@@ -6661,15 +6667,15 @@
         };
       }
 
-      // Earliest date to reach 1,095 days if the person stays in Canada every day.
-      function calcEarliestDate(applyDate, prDate, stays) {
+      // Earliest date to reach 1,095 days if the person stays in Canada every day
+      // from today on.
+      function calcEarliestDate(prDate, stays) {
         if (!prDate) return null;
         const now = new Date();
         const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
-        const startBase = applyDate.getTime() > today.getTime() ? applyDate : today;
-        const ongoingFrom = startBase.toISOString().slice(0, 10);
+        const ongoingFrom = today.toISOString().slice(0, 10);
         const validStays = stays.filter((s) => calcParseDate(s.from));
-        let testDate = new Date(startBase.getTime());
+        let testDate = new Date(today.getTime());
         for (let i = 0; i < 3660; i++) {
           testDate = calcAddDays(testDate, 1);
           const simStays = validStays.concat([{ from: ongoingFrom, to: testDate.toISOString().slice(0, 10) }]);
@@ -6720,6 +6726,9 @@
           else if (stay.to && !to) errors.push("Stay " + n + " has an invalid end date.");
           else if (to && to < from) errors.push("Stay " + n + " ends before it starts.");
         });
+        if (prDate && applyDate && prDate > applyDate) {
+          errors.push("Your PR date is after the planned application date.");
+        }
 
         if (errors.length) {
           box.classList.remove("eligible");
@@ -6755,13 +6764,16 @@
           summary += "No stay dates fall inside this 5-year window yet. ";
         } else if (eligible) {
           summary += "You appear to meet the 1,095-day physical presence threshold on this application date. ";
-        } else if (!prDate) {
-          summary += "Add your PR date to see an earliest date, because days before PR are capped at 365 days. ";
-        } else {
-          const eta = calcEarliestDate(applyDate, prDate, calcStays);
-          summary += eta
-            ? "If you stay in Canada every day from now on, the earliest you would reach 1,095 days is about <strong>" + calcFormatDate(eta) + "</strong> (estimate)."
-            : "At this pace you would need more than 10 years of continuous residence in Canada to reach 1,095 days.";
+        }
+        if (!eligible) {
+          if (!prDate) {
+            summary += "Add your PR date to see an earliest date, because days before PR are capped at 365 days. ";
+          } else {
+            const eta = calcEarliestDate(prDate, calcStays);
+            summary += eta
+              ? "If you stay in Canada every day from now on, the earliest you would reach 1,095 days is about <strong>" + calcFormatDate(eta) + "</strong> (estimate)."
+              : "At this pace you would need more than 10 years of continuous residence in Canada to reach 1,095 days.";
+          }
         }
         brk.innerHTML = summary;
       }
@@ -6771,7 +6783,7 @@
       const calcStaysEl = document.getElementById("calcStays");
       const calcAddBtn = document.getElementById("calcAddStayBtn");
       if (calcApplyEl) {
-        calcApplyEl.value = calcLocalTodayIso();
+        calcApplyEl.value = localIsoDate();
         calcApplyEl.addEventListener("input", updatePresenceCalc);
         calcApplyEl.addEventListener("change", updatePresenceCalc);
       }
@@ -8800,6 +8812,8 @@
             btn.addEventListener("click", () => {
               activeChapterNum = Number(btn.dataset.searchCh) || 1;
               guideStepIdx = 0;
+              guideFocusMode = false;
+              delete guideCollapsed[activeChapterNum];
               renderStudyGuide();
               resultsEl.style.display = "none";
             });
@@ -8854,6 +8868,12 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+          const moreMenu = document.getElementById("mobileMoreMenu");
+          if (moreMenu && !moreMenu.hidden) {
+            setMobileMoreOpen(false);
+            const moreBtn = document.getElementById("mobileMoreBtn");
+            if (moreBtn) moreBtn.focus();
+          }
           return;
         }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
