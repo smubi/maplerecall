@@ -7590,8 +7590,9 @@
           + '<div class="guide-mode-bar">'
           + '  <button type="button" class="btn' + (!guideFocusMode ? ' btn-primary' : '') + '" id="guideModeAllBtn">Accordion View</button>'
           + '  <button type="button" class="btn' + (guideFocusMode ? ' btn-primary' : '') + '" id="guideModeFocusBtn">Step-by-Step Focus</button>'
-          + '  <button type="button" class="btn' + (guideShowFacts ? ' btn-primary' : '') + '" id="guideToggleFactsBtn">' + (guideShowFacts ? 'Hide Quick Facts' : 'Show Cheat Sheet') + '</button>'
+          + '  <button type="button" class="btn' + (guideShowFacts ? ' btn-primary' : '') + '" id="guideToggleFactsBtn">' + (guideShowFacts ? 'Hide Cheat Sheet' : 'Show Cheat Sheet') + '</button>'
           + '</div>'
+          + factsHtml
           + preqHtml
           + '<div class="guide-sections">' + sectionsHtml + '</div>'
           + regionHtml
@@ -7608,7 +7609,6 @@
           + microHtml
           + sortHtml
           + cornellHtml
-          + factsHtml
           + '<div class="guide-trap"><strong>Watch Out (Test Trap):</strong> ' + ch.trap + '</div>'
           + '<div class="guide-actions">'
           + (QUESTIONS.some((q) => q.chapter === ch.num)
