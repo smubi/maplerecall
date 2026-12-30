@@ -2,12 +2,15 @@
 // RELEASE RULE: bump CACHE_NAME on every release (v4, v5, ...). The activate
 // handler deletes every older cache, so the bump is what frees returning
 // users from a stale page after questions or code change.
-const CACHE_NAME = "maplerecall-v4";
+const CACHE_NAME = "maplerecall-v5";
 const PRECACHE_URLS = [
   "./",
   "./canadian_citizenship_prep.html",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {

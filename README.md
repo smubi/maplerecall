@@ -48,6 +48,10 @@ python3 validate_maplerecall_data.py
 
 See `backend/maplerecall_pocketbase_setup.md` for local hosting and offline-first sync instructions.
 
+## License
+
+The code in this repository is released under the [MIT License](LICENSE) — use, copy, modify, and distribute it with the copyright notice included. The study content is based on *Discover Canada*, the official study guide published by Immigration, Refugees and Citizenship Canada; this app is an independent study aid and is not affiliated with the Government of Canada.
+
 ## Disclaimer & Privacy
 
 MapleRecall is an independent study aid based on *Discover Canada* and is **not** affiliated with Immigration, Refugees and Citizenship Canada (IRCC) or the Government of Canada. All study progress, highlights, and optional webcam previews stay 100% private on your device.
