@@ -5862,6 +5862,10 @@
         const on = isStarred(q.id);
         flashStarEl.classList.toggle("starred", on);
         flashStarEl.innerHTML = on ? "&#9733; Starred" : "&#9734; Star";
+        if (document.getElementById("flashTopicFilter").value === "STARRED") {
+          buildFlashQueue();
+          renderFlashcard();
+        }
       });
       document.getElementById("flashcard").addEventListener("click", toggleFlashFlip);
       document.getElementById("flipFlashBtn").addEventListener("click", toggleFlashFlip);
