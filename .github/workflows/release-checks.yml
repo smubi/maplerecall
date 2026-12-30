@@ -1,0 +1,40 @@
+name: Release checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate backend seed data
+        run: python3 backend/validate_maplerecall_data.py
+
+      - name: Check index.html questions match the seed file
+        run: python3 .github/scripts/check_release.py questions
+
+      - name: Check CACHE_NAME was bumped
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          BASE_SHA="$PUSH_BEFORE"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            BASE_SHA="$PR_BASE"
+          fi
+          python3 .github/scripts/check_release.py cache --base "$BASE_SHA" --head "$HEAD_SHA"
