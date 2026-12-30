@@ -11,9 +11,16 @@
   <meta property="og:title" content="MapleRecall — Canadian Citizenship Test Prep" />
   <meta property="og:description" content="306 Discover Canada questions, 10 interactive chapters, spaced repetition, 17+3 regional mock exams, and a proctored final dress rehearsal. Free &amp; offline-ready." />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:url" content="https://smubi.github.io/maplerecall/" />
+  <meta property="og:site_name" content="MapleRecall" />
+  <meta property="og:image" content="https://smubi.github.io/maplerecall/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MapleRecall — Pass the Canadian Citizenship Test with confidence." />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MapleRecall — Canadian Citizenship Test Prep" />
   <meta name="twitter:description" content="Free, science-backed study companion based strictly on Discover Canada." />
+  <meta name="twitter:image" content="https://smubi.github.io/maplerecall/og-image.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -2287,6 +2294,34 @@
     .landing-bottom-cta {
       border-top: 3px solid var(--pine);
     }
+    .landing-footer {
+      margin-top: 1.2rem;
+      padding: 1.4rem 0.2rem 0.4rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .landing-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1.1rem 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .landing-footer h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin: 0 0 0.3rem;
+    }
+    .landing-footer p { margin: 0; }
+    .landing-footer a { color: var(--accent); font-weight: 600; }
+    .landing-footer-legal {
+      border-top: 1px solid var(--border);
+      padding-top: 0.8rem;
+      font-size: 0.8rem;
+    }
 
     /* Home Hero — calm field-guide masthead instead of generic gradient card */
     .home-hero {
@@ -2801,6 +2836,24 @@
         <p>No account required. Your progress saves automatically on your device so you can study anywhere, even offline.</p>
         <button type="button" class="btn btn-primary landing-cta-main" id="landingBottomStartBtn">Enter MapleRecall &#8594;</button>
       </div>
+
+      <footer class="landing-footer" aria-label="About, contact, privacy and legal">
+        <div class="landing-footer-grid">
+          <div>
+            <h3>About</h3>
+            <p>MapleRecall is a free study app for the Canadian citizenship test. All 306 questions and 10 chapter guides follow <em>Discover Canada</em>.</p>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <p>Found a mistake or have a suggestion? <a href="https://github.com/smubi/maplerecall/issues" rel="noopener">Open an issue on GitHub</a>.</p>
+          </div>
+          <div>
+            <h3>Privacy</h3>
+            <p>Your progress stays on this device. No account, no ads, no tracking.</p>
+          </div>
+        </div>
+        <p class="landing-footer-legal">MapleRecall is not affiliated with IRCC or the Government of Canada. Content is based on <em>Discover Canada</em>, Crown copyright.</p>
+      </footer>
     </section>
 
     <!-- DASHBOARD -->
@@ -4776,7 +4829,7 @@
             if (origIdx === q.answer) cls += " correct";
             else if (origIdx === reviewSelected && origIdx !== q.answer) cls += " wrong";
           }
-          return '<button class="' + cls + '" data-idx="' + origIdx + '" ' + (reviewAnswered ? "disabled" : "") + ' type="button">' +
+          return '<button class="' + cls + '" role="radio" aria-checked="' + (reviewSelected === origIdx ? "true" : "false") + '" data-idx="' + origIdx + '" ' + (reviewAnswered ? "disabled" : "") + ' type="button">' +
             '<span class="opt-key">' + letters[pos] + '</span><span>' + q.options[origIdx] + '</span></button>';
         }).join("");
 
@@ -4858,7 +4911,7 @@
               '<button class="conf-btn ' + (reviewConfidence === c ? "selected" : "") + '" data-conf="' + c + '" ' + (reviewAnswered ? "disabled" : "") + ' type="button">' + c + '</button>'
             ).join("") +
           '</div>' +
-          '<div class="options">' + optionsHtml + '</div>' +
+          '<div class="options" role="radiogroup" aria-label="Answer choices">' + optionsHtml + '</div>' +
           feedbackHtml;
 
         const tsBtn = document.getElementById("twoStrikeGuideBtn");
@@ -5196,7 +5249,7 @@
 
         const order = exam.optionOrders[q.id] || q.options.map((_, i) => i);
         const optsHtml = order.map((origIdx, pos) =>
-          '<button class="opt-btn ' + (chosen === origIdx ? "selected" : "") + '" data-eopt="' + origIdx + '" type="button">' +
+          '<button class="opt-btn ' + (chosen === origIdx ? "selected" : "") + '" role="radio" aria-checked="' + (chosen === origIdx ? "true" : "false") + '" data-eopt="' + origIdx + '" type="button">' +
             '<span class="opt-key">' + letters[pos] + '</span><span>' + q.options[origIdx] + '</span></button>'
         ).join("");
 
@@ -5207,7 +5260,7 @@
             '<button class="btn btn-sm" id="flagBtn" type="button">' + (flagged ? "★ Flagged" : "☆ Flag for Review") + '</button>' +
           '</div>' +
           '<div class="q-text">' + q.q + '</div>' +
-          '<div class="options">' + optsHtml + '</div>' +
+          '<div class="options" role="radiogroup" aria-label="Answer choices">' + optsHtml + '</div>' +
           '<div class="actions mt-2" style="justify-content:space-between;">' +
             '<button class="btn btn-sm" id="examPrevBtn" ' + (exam.idx === 0 ? "disabled" : "") + ' type="button">← Previous</button>' +
             '<button class="btn btn-sm btn-primary" id="examNextBtn" type="button">' + (exam.idx === 19 ? "Review & Submit" : "Next →") + '</button>' +
@@ -5620,7 +5673,7 @@
             if (origIdx === q.answer) cls += " correct";
             else if (origIdx === pretest.picked && origIdx !== q.answer) cls += " wrong";
           }
-          return '<button class="' + cls + '" data-pidx="' + origIdx + '" ' + (pretest.picked !== null ? "disabled" : "") + ' type="button">' +
+          return '<button class="' + cls + '" role="radio" aria-checked="' + (pretest.picked === origIdx ? "true" : "false") + '" data-pidx="' + origIdx + '" ' + (pretest.picked !== null ? "disabled" : "") + ' type="button">' +
             '<span class="opt-key">' + letters[pos] + '</span><span>' + q.options[origIdx] + '</span></button>';
         }).join("");
 
@@ -5640,7 +5693,7 @@
         card.innerHTML =
           '<div class="q-meta"><span class="pill crimson">' + q.topic + '</span><span class="muted" style="font-size:0.8rem;">No penalty — take your best guess</span></div>' +
           '<div class="q-text">' + q.q + '</div>' +
-          '<div class="options">' + optsHtml + '</div>' + fb;
+          '<div class="options" role="radiogroup" aria-label="Answer choices">' + optsHtml + '</div>' + fb;
 
         card.querySelectorAll("[data-pidx]").forEach((b) => {
           b.addEventListener("click", () => {
