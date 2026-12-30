@@ -22,20 +22,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_RE = re.compile(r'CACHE_NAME\s*=\s*["\'](maplerecall-v(\d+))["\']')
 
-# Files cached by sw.js (PRECACHE_URLS) plus sw.js itself. Keep this list in
-# sync with PRECACHE_URLS in sw.js.
-RELEASE_FILES = {
-    "index.html",
-    "canadian_citizenship_prep.html",
-    "manifest.json",
-    "sw.js",
-    "icon-192.png",
-    "icon-512.png",
-    "icon-maskable-512.png",
-    "apple-touch-icon.png",
-    "og-image.png",
-}
-
 # index.html field -> seed question field
 FIELD_MAP = {
     "id": "qid",
@@ -45,6 +31,7 @@ FIELD_MAP = {
     "q": "prompt",
     "options": "options_json",
     "answer": "answer_index",
+    "hint": "hint",
     "exp": "explanation",
 }
 
@@ -122,6 +109,10 @@ def check_questions():
         for emb_key, seed_key in FIELD_MAP.items():
             emb_val = emb_by_id[qid].get(emb_key)
             seed_val = seed_by_id[qid].get(seed_key)
+            if emb_key == "hint":
+                # Empty hints are left out of some embedded questions.
+                emb_val = emb_val or ""
+                seed_val = seed_val or ""
             if emb_val != seed_val:
                 mismatches += 1
                 if mismatches <= 25:
@@ -163,6 +154,21 @@ def read_sw(rev):
     return result.stdout if result.returncode == 0 else None
 
 
+def release_files(sw_text):
+    """Files that need a CACHE_NAME bump: PRECACHE_URLS entries plus sw.js."""
+    match = re.search(r"PRECACHE_URLS\s*=\s*\[(.*?)\]", sw_text, re.S)
+    if not match:
+        return None
+    files = {"sw.js"}
+    for url in re.findall(r"""["']([^"']+)["']""", match.group(1)):
+        url = url.strip()
+        if url.startswith("./"):
+            url = url[2:]
+        if url and not url.endswith("/"):
+            files.add(url)
+    return files
+
+
 def check_cache(base, head):
     head_ref = head or None
 
@@ -184,16 +190,20 @@ def check_cache(base, head):
         return 1
 
     changed = [line.strip() for line in result.stdout.splitlines() if line.strip()]
-    touched = sorted(set(changed) & RELEASE_FILES)
+    head_sw = read_sw(head_ref)
+    if head_sw is None:
+        print("CACHE CHECK FAILED: sw.js is missing at the head revision.")
+        return 1
+    release = release_files(head_sw)
+    if not release:
+        print("CACHE CHECK FAILED: could not read PRECACHE_URLS from sw.js.")
+        return 1
+    touched = sorted(set(changed) & release)
     if not touched:
         print("CACHE CHECK OK: no cached app files changed, so no CACHE_NAME bump is needed.")
         return 0
 
-    head_sw = read_sw(head_ref)
     base_sw = read_sw(base)
-    if head_sw is None:
-        print("CACHE CHECK FAILED: sw.js is missing at the head revision.")
-        return 1
     head_match = CACHE_RE.search(head_sw)
     if not head_match:
         print('CACHE CHECK FAILED: sw.js has no CACHE_NAME like "maplerecall-vN".')
